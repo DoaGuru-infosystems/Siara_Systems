@@ -1,0 +1,395 @@
+/* ==========================================================================
+   SIARASYSTEMS — Custom Extensions & Enhancements (Adina Template Base)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Desktop MegaMenu Styling
+   -------------------------------------------------------------------------- */
+.td-main-menu nav ul li.has-megamenu {
+  position: static !important;
+}
+
+.td-header-bottom .container-fluid {
+  position: relative;
+}
+
+.siara-megamenu-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  width: 820px;
+  max-width: 90vw;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(3, 4, 28, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 24px 28px 18px;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.22s ease-out;
+  z-index: 9999;
+  text-align: left;
+}
+
+.td-main-menu nav ul li.has-megamenu:hover .siara-megamenu-panel,
+.siara-megamenu-panel.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.siara-megamenu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.siara-megamenu-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827 !important;
+  text-decoration: none;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 12px;
+}
+
+.siara-category-heading:hover {
+  color: var(--td-theme-primary, #20282d) !important;
+  border-bottom-color: var(--td-theme-primary, #20282d);
+}
+
+.siara-service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.siara-service-list li {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.siara-service-link {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px !important;
+  border-radius: 6px;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #374151 !important;
+  text-decoration: none;
+  text-transform: none !important;
+  line-height: 1.3 !important;
+  transition: all 0.15s ease-in-out;
+}
+
+.siara-service-link i {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+  color: #6b7280;
+  transition: color 0.15s;
+}
+
+.siara-service-link:hover {
+  background: #f3f6fb;
+  color: var(--td-theme-primary, #20282d) !important;
+  padding-left: 14px !important;
+}
+
+.siara-service-link:hover i {
+  color: var(--td-theme-primary, #20282d);
+}
+
+.siara-megamenu-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.siara-megamenu-footer-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4b5563;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.siara-megamenu-footer-link:hover {
+  color: var(--td-theme-primary, #20282d);
+}
+
+/* --------------------------------------------------------------------------
+   2. Floating Contact Buttons (WhatsApp & Call)
+   -------------------------------------------------------------------------- */
+.siara-floating-container {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .siara-floating-container {
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Hide floating buttons when offcanvas mobile menu is open */
+body.tdoffcanvas-opened .siara-floating-container,
+.tdoffcanvas.opened ~ .siara-floating-container {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.siara-floating-btn-wrap {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.siara-floating-btn {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.siara-floating-btn:hover {
+  transform: scale(1.08);
+}
+
+.siara-floating-btn:active {
+  transform: scale(0.96);
+}
+
+.siara-floating-btn.whatsapp-btn {
+  color: #0b8a7b;
+}
+
+.siara-floating-btn.whatsapp-btn:hover {
+  background: #0b8a7b;
+  border-color: #0b8a7b;
+  color: #ffffff;
+}
+
+.siara-floating-btn.call-btn {
+  color: #20282d;
+}
+
+.siara-floating-btn.call-btn:hover {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+/* Floating pulse ring on WhatsApp button */
+.siara-pulse-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(11, 138, 123, 0.35);
+  pointer-events: none;
+  z-index: -1;
+  animation: siaraPulse 3s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siara-pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+
+@keyframes siaraPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Slide-out Tooltip on Desktop Hover */
+.siara-floating-tooltip {
+  display: none;
+  position: absolute;
+  right: calc(100% + 12px);
+  white-space: nowrap;
+  background: #20282d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: all 0.2s ease-out;
+}
+
+@media (min-width: 992px) {
+  .siara-floating-tooltip {
+    display: block;
+  }
+  .siara-floating-btn-wrap:hover .siara-floating-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Mobile Offcanvas Services Accordion
+   -------------------------------------------------------------------------- */
+.siara-mobile-menu-wrap {
+  max-height: calc(100vh - 190px);
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 5px;
+}
+
+.siara-mobile-menu-wrap::-webkit-scrollbar {
+  width: 4px;
+}
+.siara-mobile-menu-wrap::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.siara-mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.siara-mobile-nav-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.siara-mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--td-common-black, #111);
+  text-decoration: none;
+  width: 100%;
+}
+
+.siara-mobile-nav-link:hover {
+  color: var(--td-theme-primary, #20282d);
+}
+
+.siara-mobile-accordion-toggle {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #6b7280;
+  transition: transform 0.2s;
+}
+
+.siara-mobile-accordion-toggle.open {
+  transform: rotate(90deg);
+  color: var(--td-theme-primary, #20282d);
+}
+
+.siara-mobile-subnav {
+  padding-left: 12px;
+  padding-bottom: 12px;
+  list-style: none;
+}
+
+.siara-mobile-cat-block {
+  margin-bottom: 14px;
+}
+
+.siara-mobile-cat-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--td-theme-primary, #20282d);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.siara-mobile-service-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4b5563;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+}
+
+.siara-mobile-service-item:hover {
+  color: var(--td-theme-primary, #20282d);
+  padding-left: 4px;
+}
+
+.siara-mobile-service-item i {
+  font-size: 13px;
+  color: #9ca3af;
+  width: 16px;
+  text-align: center;
+}
