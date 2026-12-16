@@ -1,6 +1,7 @@
 # FONT AWESOME PRO ICONS REPLACEMENT REGISTRY
 
-This registry catalogues all Font Awesome Pro icon classes (`fa-light`, `fa-thin`, `fa-duotone`, `fa-sharp`) currently referenced in the codebase, along with the source files and recommended open-source / free equivalents (`fa-solid`, `fa-regular`, `fa-brands`, or inline SVG).
+> **STATUS: COMPLETED**
+> All Font Awesome Pro icon classes and bundled Font Awesome font files have been removed from `client/` and replaced with lightweight inline SVG icons in `client/src/components/common/Icon.jsx`. The table below is kept for historical reference.
 
 ---
 

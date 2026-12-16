@@ -49,3 +49,14 @@ lerna-debug.log*
 ehthumbs.db
 Thumbs.db
 Desktop.ini
+
+
+# Moved paths (client/ structure)
+client/src/assets/img/_incoming/
+**/_incoming/
+server/uploads/*
+!server/uploads/.gitkeep
+.env.*
+!.env.example
+# Archives
+*.zip

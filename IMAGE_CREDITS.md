@@ -8,8 +8,8 @@ This document records the provenance, licensing, photographer credits, and proce
 
 | Slot Name | Final WebP Path | Source File (`_incoming/`) | Dimensions & File Size | Target Component | Licence & Source | Edits Made |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Slide 1 (Technology & AI)** | `src/assets/img/hero/hero4/bg.webp` | `hero-slide-1-tech-ai.jpg` | 1920 × 850 px (96.9 KB) | `HeroFour.jsx` / `hero.js` | Free Commercial Use (Unsplash / Pexels) | Center-cropped to 1920×850, compressed to WebP (q=82), high-fetchpriority preload. |
-| **Hero Nav Thumb 1** | `src/assets/img/hero/hero4/sm-bg.webp` | `hero-slide-1-tech-ai.jpg` | 190 × 118 px (2.3 KB) | `HeroFour.jsx` / `hero.js` | Free Commercial Use (Unsplash / Pexels) | Scaled & cropped to 190×118 thumbnail, converted to WebP. |
+| **Hero Slide 1 (Technology & AI)** | `src/assets/img/hero/hero4/bg.webp` | `hero-slide-1-tech-ai.jpg` (User Supplied) | 1920 × 850 px (32.4 KB) | `HeroFour.jsx` / `hero.js` | User-supplied photo | Scaled & cropped to 1920×850, compressed to WebP (q=82), high-fetchpriority preload. |
+| **Hero Nav Thumb 1** | `src/assets/img/hero/hero4/sm-bg.webp` | `hero-slide-1-tech-ai.jpg` (User Supplied) | 190 × 118 px (2.3 KB) | `HeroFour.jsx` / `hero.js` | User-supplied photo | Scaled & cropped to 190×118 thumbnail, converted to WebP. |
 | **Hero Slide 2 (Creative & Media)** | `src/assets/img/hero/hero4/bg2.webp` | `hero-slide-2-creative-media.jpg` | 1920 × 850 px (110.2 KB) | `HeroFour.jsx` / `hero.js` | Free Commercial Use (Unsplash / Pexels) | Center-cropped to 1920×850, compressed to WebP (q=82). |
 | **Hero Nav Thumb 2** | `src/assets/img/hero/hero4/sm-bg2.webp` | `hero-slide-2-creative-media.jpg` | 190 × 118 px (5.9 KB) | `HeroFour.jsx` / `hero.js` | Free Commercial Use (Unsplash / Pexels) | Scaled & cropped to 190×118 thumbnail, converted to WebP. |
 | **Hero Slide 3 (Technology & Growth)** | `src/assets/img/hero/hero4/bg3.webp` | `hero-slide-3-tech-office.jpg` | 1920 × 850 px (140.6 KB) | `HeroFour.jsx` / `hero.js` | Free Commercial Use (Unsplash / Pexels) | Center-cropped to 1920×850, compressed to WebP (q=82). |

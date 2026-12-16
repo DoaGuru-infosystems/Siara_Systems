@@ -67,11 +67,12 @@ This registry tracks all placeholder content, sample data, mock services, and im
 
 ---
 
-## 7. Newsletter & Contact Form Submissions
-- **Files:** `src/components/subscribe/SubscribeOne.jsx` & `src/components/footers/FooterFour.jsx`
-  - **Item:** Form submission handlers
-    - **Current Value:** Client-side mock handler with email regex validation and local success alert.
-    - **What to supply:** Backend endpoint URL, webhook (e.g. Zapier, Make), or CRM service (e.g. HubSpot, Mailchimp) to receive lead submissions.
+## 7. Newsletter Form Submissions
+- **Files:** `client/src/components/subscribe/SubscribeOne.jsx` & `client/src/components/footers/FooterFour.jsx`
+  - **Item:** Newsletter subscription handlers
+    - **Current Value:** Client-side mock handler with email regex validation and local success alert (`FORM_DEMO_NOTICE`).
+    - **What to supply:** Backend endpoint URL, webhook, or ESP integration (e.g. Mailchimp, SendGrid) to store email subscribers.
+  - **Note:** Home Page (`ContactThree.jsx`) and Contact Page (`ContactFour.jsx`) inquiry forms are already connected to `POST /api/contacts`.
 
 ---
 
@@ -118,7 +119,7 @@ This registry tracks all placeholder content, sample data, mock services, and im
 
 | # | Section | File Path | Dimensions (W x H) | Status | Asset Applied / Required |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Hero Slide 1** | `src/assets/img/hero/hero4/bg.webp` | 1920 x 850 px | **FILLED** | Tech & AI abstract network WebP (96.9 KB) |
+| 1 | **Hero Slide 1** | `src/assets/img/hero/hero4/bg.webp` | 1920 x 850 px | **FILLED** | User-supplied meeting & handshake WebP (32.4 KB) |
 | 2 | **Hero Slide 2** | `src/assets/img/hero/hero4/bg2.webp` | 1920 x 850 px | **FILLED** | Creative & Media studio desk WebP (110.2 KB) |
 | 3 | **Hero Slide 3** | `src/assets/img/hero/hero4/bg3.webp` | 1920 x 850 px | **FILLED** | Modern technology office WebP (140.6 KB) |
 | 4 | **Hero Thumb 1** | `src/assets/img/hero/hero4/sm-bg.webp` | 190 x 118 px | **FILLED** | Slide 1 thumbnail WebP (2.3 KB) |
