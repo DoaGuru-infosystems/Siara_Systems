@@ -1,0 +1,8132 @@
+/* ==========================================================================
+   SIARASYSTEMS — Custom Extensions & Enhancements (Adina Template Base)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Desktop MegaMenu Styling (4-Column Siarasystems Theme)
+   -------------------------------------------------------------------------- */
+.td-main-menu nav ul li.has-megamenu {
+  position: static !important;
+}
+
+.td-header-bottom .container-fluid {
+  position: relative;
+}
+
+.siara-megamenu-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  width: 1180px;
+  max-width: 94vw;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 54px rgba(15, 23, 28, 0.16);
+  border: 1px solid #e2e8f0;
+  padding: 26px 26px 20px;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.22s ease-out;
+  z-index: 9999;
+  text-align: left;
+  overflow: hidden;
+}
+
+.siara-megamenu-top-indicator {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 3px;
+  background: #0b8a7b;
+  border-radius: 0 0 4px 4px;
+}
+
+.td-main-menu nav ul li.has-megamenu:hover .siara-megamenu-panel,
+.siara-megamenu-panel.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.siara-megamenu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.siara-megamenu-col {
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px;
+  border-right: 1px dashed #e2e8f0;
+}
+
+.siara-megamenu-col:first-child {
+  padding-left: 4px;
+}
+
+.siara-megamenu-col:last-child {
+  padding-right: 4px;
+  border-right: none;
+}
+
+.siara-category-heading {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  text-decoration: none;
+  padding: 0 0 14px 0 !important;
+  margin-bottom: 10px;
+  text-transform: none !important;
+}
+
+.siara-cat-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.siara-category-heading:hover .siara-cat-icon-box {
+  transform: translateY(-2px);
+}
+
+.siara-cat-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.siara-cat-title-text {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #20282d;
+  transition: color 0.15s ease;
+}
+
+.siara-category-heading:hover .siara-cat-title-text {
+  color: #0b8a7b;
+}
+
+.siara-cat-underline {
+  display: block;
+  width: 28px;
+  height: 2.5px;
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
+
+.siara-category-heading:hover .siara-cat-underline {
+  width: 44px;
+}
+
+.siara-service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.siara-service-list li {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.siara-service-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6.5px 8px !important;
+  border-radius: 7px;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  text-decoration: none;
+  text-transform: none !important;
+  line-height: 1.35 !important;
+  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+}
+
+.siara-service-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.siara-service-chevron {
+  font-size: 11px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.siara-service-link:hover {
+  background: #f4f7f9;
+  color: #0b8a7b !important;
+  padding-left: 11px !important;
+}
+
+.siara-service-link:hover .siara-service-chevron {
+  color: #0b8a7b;
+  transform: translateX(3px);
+}
+
+.siara-megamenu-banner {
+  margin-top: 20px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6f5 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.siara-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.siara-banner-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(11, 138, 123, 0.12);
+  color: #0b8a7b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.siara-banner-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #20282d;
+  line-height: 1.3;
+}
+
+.siara-banner-subtitle {
+  font-size: 12.5px;
+  color: #52606d;
+  line-height: 1.4;
+}
+
+.siara-banner-cta {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background: #20282d;
+  color: #ffffff !important;
+  padding: 10px 20px !important;
+  border-radius: 999px;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-banner-cta:hover {
+  background: #0b8a7b;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1240px) {
+  .siara-megamenu-panel {
+    width: 960px;
+  }
+  .siara-megamenu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .siara-megamenu-col:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Floating Contact Buttons (WhatsApp & Call)
+   -------------------------------------------------------------------------- */
+.siara-floating-container {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .siara-floating-container {
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Hide floating buttons when offcanvas mobile menu is open */
+body.tdoffcanvas-opened .siara-floating-container,
+.tdoffcanvas.opened ~ .siara-floating-container {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.siara-floating-btn-wrap {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.siara-floating-btn {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.siara-floating-btn:hover {
+  transform: scale(1.08);
+}
+
+.siara-floating-btn:active {
+  transform: scale(0.96);
+}
+
+.siara-floating-btn.whatsapp-btn {
+  color: #0b8a7b;
+}
+
+.siara-floating-btn.whatsapp-btn:hover {
+  background: #0b8a7b;
+  border-color: #0b8a7b;
+  color: #ffffff;
+}
+
+.siara-floating-btn.call-btn {
+  color: #20282d;
+}
+
+.siara-floating-btn.call-btn:hover {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+/* Floating pulse ring on WhatsApp button */
+.siara-pulse-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(11, 138, 123, 0.35);
+  pointer-events: none;
+  z-index: -1;
+  animation: siaraPulse 3s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siara-pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+
+@keyframes siaraPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Slide-out Tooltip on Desktop Hover */
+.siara-floating-tooltip {
+  display: none;
+  position: absolute;
+  right: calc(100% + 12px);
+  white-space: nowrap;
+  background: #20282d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: all 0.2s ease-out;
+}
+
+@media (min-width: 992px) {
+  .siara-floating-tooltip {
+    display: block;
+  }
+  .siara-floating-btn-wrap:hover .siara-floating-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Mobile Offcanvas Services Accordion
+   -------------------------------------------------------------------------- */
+.siara-mobile-menu-wrap {
+  max-height: calc(100vh - 190px);
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 5px;
+}
+
+.siara-mobile-menu-wrap::-webkit-scrollbar {
+  width: 4px;
+}
+.siara-mobile-menu-wrap::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.siara-mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.siara-mobile-nav-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.siara-mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--td-common-black, #111);
+  text-decoration: none;
+  width: 100%;
+}
+
+.siara-mobile-nav-link:hover {
+  color: var(--td-theme-primary, #20282d);
+}
+
+.siara-mobile-accordion-toggle {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #6b7280;
+  transition: transform 0.2s;
+}
+
+.siara-mobile-accordion-toggle.open {
+  transform: rotate(90deg);
+  color: var(--td-theme-primary, #20282d);
+}
+
+.siara-mobile-subnav {
+  padding-left: 12px;
+  padding-bottom: 12px;
+  list-style: none;
+}
+
+.siara-mobile-cat-block {
+  margin-bottom: 14px;
+}
+
+.siara-mobile-cat-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--td-theme-primary, #20282d);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.siara-mobile-service-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4b5563;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+}
+
+.siara-mobile-service-item:hover {
+  color: var(--td-theme-primary, #20282d);
+  padding-left: 4px;
+}
+
+.siara-mobile-service-item i,
+.siara-mobile-service-item .siara-icon {
+  font-size: 13px;
+  color: #9ca3af;
+  width: 16px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   8. Modern Redesigned Hero Section & Framer Motion Enhancements
+   -------------------------------------------------------------------------- */
+.td-hero-4-singles {
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 840px !important;
+  height: 840px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding-top: 130px !important;
+  padding-bottom: 130px !important;
+}
+
+@media (max-width: 1199px) {
+  .td-hero-4-singles {
+    min-height: 760px !important;
+    height: 760px !important;
+    padding-top: 120px !important;
+    padding-bottom: 120px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .td-hero-4-singles {
+    min-height: 680px !important;
+    height: auto !important;
+    padding-top: 100px !important;
+    padding-bottom: 160px !important;
+  }
+}
+
+.td-hero-4-bg-home {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: -1 !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  transform: none !important;
+}
+
+.siara-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 22, 26, 0.15) 0%,
+    rgba(18, 24, 28, 0.65) 30%,
+    rgba(20, 28, 34, 0.75) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 767px) {
+  .siara-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 22, 26, 0.96) 0%,
+      rgba(18, 24, 28, 0.90) 65%,
+      rgba(20, 28, 34, 0.75) 100%
+    );
+  }
+}
+
+.td-hero-4-singles .container {
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+.td-hero-4-content {
+  position: relative;
+  z-index: 2;
+}
+
+.siara-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.siara-hero-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.siara-hero-title {
+  color: #ffffff;
+  font-size: 54px;
+  line-height: 1.18;
+  font-weight: 700;
+  margin-bottom: 22px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1199px) {
+  .siara-hero-title {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .siara-hero-title {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+}
+
+.siara-hero-title a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-decoration-color: #ffffff !important;
+  text-underline-offset: 8px !important;
+  text-decoration-thickness: 2px !important;
+  transition: all 0.25s ease;
+}
+
+.siara-hero-title a:hover {
+  color: #ffffff !important;
+  text-decoration-color: #ffffff !important;
+  opacity: 0.88;
+}
+
+.siara-hero-description {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16.5px;
+  line-height: 1.65;
+  max-width: 600px;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .siara-hero-description {
+    font-size: 14.5px;
+    margin-bottom: 28px;
+  }
+}
+
+.siara-hero-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.siara-hero-primary-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 13px 26px !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--td-theme-primary, #20282d) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border: 1px solid #ffffff !important;
+  transition: all 0.25s ease !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.siara-hero-primary-btn:hover {
+  background: #f3f4f6 !important;
+  color: var(--td-theme-primary, #20282d) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+.siara-hero-btn-arrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.siara-hero-btn-arrow svg {
+  display: block !important;
+  fill: currentColor !important;
+}
+
+.siara-hero-primary-btn:hover .siara-hero-btn-arrow {
+  animation: siaraArrowNudgeDiagonal 0.8s ease-in-out infinite !important;
+}
+
+.siara-hero-ghost-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 13px 26px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  transition: all 0.25s ease !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.siara-hero-ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+.siara-hero-ghost-arrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.siara-hero-ghost-btn:hover .siara-hero-ghost-arrow {
+  animation: siaraArrowNudgeHorizontal 0.8s ease-in-out infinite !important;
+}
+
+@keyframes siaraArrowNudgeDiagonal {
+  0%, 100% {
+    transform: translate(3px, -3px);
+  }
+  50% {
+    transform: translate(7px, -7px);
+  }
+}
+
+@keyframes siaraArrowNudgeHorizontal {
+  0%, 100% {
+    transform: translateX(3px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siara-hero-primary-btn:hover .siara-hero-btn-arrow,
+  .siara-hero-ghost-btn:hover .siara-hero-ghost-arrow {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero Navigation Card & Controls (Unified, Self-Contained & Crisp)
+   -------------------------------------------------------------------------- */
+.td-hero-4-area {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.siara-hero-nav-card {
+  position: absolute !important;
+  bottom: 35px !important;
+  right: 45px !important;
+  width: 440px !important;
+  max-width: calc(100vw - 50px) !important;
+  z-index: 100 !important;
+}
+
+.siara-hero-nav-card-inner {
+  background: rgba(14, 20, 24, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 16px !important;
+  padding: 16px 20px 14px !important;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55) !important;
+  transition: all 0.3s ease !important;
+}
+
+.siara-hero-nav-card-inner:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65) !important;
+}
+
+.siara-hero-nav-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.siara-hero-nav-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  color: #60a5fa !important;
+  text-transform: uppercase !important;
+}
+
+.siara-hero-nav-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.siara-hero-nav-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.siara-hero-nav-btn:hover {
+  background: #ffffff !important;
+  color: #12181c !important;
+  border-color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+.siara-hero-nav-body {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  cursor: pointer !important;
+}
+
+.siara-hero-nav-info {
+  flex: 1 1 auto !important;
+}
+
+.siara-hero-nav-category {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  margin-bottom: 4px !important;
+}
+
+.siara-hero-nav-heading {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: #ffffff !important;
+  margin-bottom: 0 !important;
+  transition: color 0.2s ease !important;
+}
+
+.siara-hero-nav-body:hover .siara-hero-nav-heading {
+  color: #93c5fd !important;
+}
+
+.siara-hero-nav-preview {
+  position: relative !important;
+  width: 120px !important;
+  height: 75px !important;
+  flex-shrink: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.siara-hero-nav-preview img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.4s ease !important;
+}
+
+.siara-hero-nav-body:hover .siara-hero-nav-preview img {
+  transform: scale(1.08) !important;
+}
+
+.siara-hero-nav-peek-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  opacity: 0 !important;
+  transition: opacity 0.25s ease !important;
+}
+
+.siara-hero-nav-body:hover .siara-hero-nav-peek-overlay {
+  opacity: 1 !important;
+}
+
+.siara-hero-nav-progress-bar {
+  width: 100% !important;
+  height: 2px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 2px !important;
+  margin-top: 12px !important;
+  overflow: hidden !important;
+}
+
+.siara-hero-nav-progress-fill {
+  height: 100% !important;
+  background: #60a5fa !important;
+  transition: width 0.4s ease !important;
+}
+
+@media (max-width: 1199px) {
+  .siara-hero-nav-card {
+    width: 390px !important;
+    bottom: 25px !important;
+    right: 25px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .siara-hero-nav-card {
+    position: relative !important;
+    bottom: auto !important;
+    right: auto !important;
+    width: calc(100% - 30px) !important;
+    max-width: 100% !important;
+    margin: 20px auto 0 !important;
+    z-index: 100 !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Redesigned Dual-Pillar Showcase: About Section (Framer Motion & Sleek UI)
+   -------------------------------------------------------------------------- */
+.siara-about-section {
+  position: relative !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+}
+
+/* --- Left Column: Clean, Professional Dual-Image Showcase --- */
+.siara-about-showcase {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+}
+
+/* 1. Main Visual: Technology Pod */
+.siara-about-card-main {
+  position: relative;
+  width: 82%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(32, 40, 45, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 1;
+  background: #f1f5f9;
+}
+
+.siara-about-card-main img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.siara-about-showcase:hover .siara-about-card-main img,
+.siara-about-showcase:hover .siara-about-card-accent img {
+  transform: scale(1.03);
+}
+
+/* 2. Accent Overlapping Visual: Creative Studio */
+.siara-about-card-accent {
+  position: absolute;
+  top: 140px;
+  right: 0;
+  width: 52%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow: 0 24px 60px rgba(32, 40, 45, 0.18);
+  z-index: 2;
+  background: #f1f5f9;
+}
+
+.siara-about-card-accent img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* High-contrast badge tags on image cards */
+.siara-card-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(20, 26, 30, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.siara-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+
+.siara-badge-dot.media-dot {
+  background: #0b8a7b;
+  box-shadow: 0 0 0 2px rgba(11, 138, 123, 0.35);
+}
+
+/* 3. Floating Stats / Capability Badge */
+.siara-about-stats-floating {
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  z-index: 3;
+  background: rgba(32, 40, 45, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  cursor: default;
+}
+
+.siara-stats-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  font-size: 18px;
+}
+
+.siara-stats-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-stats-title {
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+}
+
+.siara-stats-subtitle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* --- Right Column: Narrative & Dual Pillars --- */
+.siara-about-content {
+  position: relative;
+  z-index: 2;
+}
+
+.siara-about-eyebrow-container {
+  display: flex;
+  align-items: center;
+}
+
+.siara-about-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(32, 40, 45, 0.05);
+  border: 1px solid rgba(32, 40, 45, 0.1);
+  color: #20282d;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.siara-about-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0b8a7b;
+  display: inline-block;
+}
+
+.siara-about-headline {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #20282d;
+  letter-spacing: -0.5px;
+}
+
+.siara-about-headline-accent {
+  color: #20282d !important;
+  font-weight: 800;
+  text-decoration: underline !important;
+  text-decoration-color: #20282d !important;
+  text-underline-offset: 8px !important;
+  text-decoration-thickness: 2.5px !important;
+}
+
+.siara-about-lead-text {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #4b5563;
+}
+
+/* Dual-Pillar Interactive Cards */
+.siara-pillar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  height: 100%;
+}
+
+.siara-pillar-card:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(32, 40, 45, 0.08);
+}
+
+.siara-pillar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.siara-pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #20282d;
+  transition: all 0.25s ease;
+}
+
+.siara-pillar-card:hover .siara-pillar-icon {
+  background: #20282d;
+  color: #ffffff;
+  border-color: #20282d;
+}
+
+.siara-pillar-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.siara-pillar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.siara-pillar-arrow {
+  font-size: 13px;
+  color: #94a3b8;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.siara-pillar-card:hover .siara-pillar-arrow {
+  color: #20282d;
+  transform: translate(3px, -3px);
+}
+
+.siara-pillar-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.siara-pillar-features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.siara-pillar-features li i,
+.siara-pillar-features li .siara-icon {
+  color: #0b8a7b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.siara-pillar-footer {
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #20282d;
+  transition: color 0.2s ease;
+}
+
+.siara-pillar-card:hover .siara-pillar-footer {
+  color: #0b8a7b;
+}
+
+.siara-pillar-footer i,
+.siara-pillar-footer .siara-icon {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.siara-pillar-card:hover .siara-pillar-footer i,
+.siara-pillar-card:hover .siara-pillar-footer .siara-icon {
+  transform: translateX(4px);
+}
+
+/* --- Action Area: CTA Button & Contact Hotline --- */
+.siara-about-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.siara-about-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: #20282d;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(32, 40, 45, 0.2);
+}
+
+.siara-about-cta-btn:hover {
+  background: #111827;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(32, 40, 45, 0.3);
+}
+
+.siara-about-arrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.siara-about-arrow-wrap svg {
+  fill: #ffffff;
+}
+
+.siara-about-cta-btn:hover .siara-about-arrow-wrap {
+  animation: siaraArrowNudgeDiagonal 0.8s ease-in-out infinite;
+}
+
+.siara-about-contact-hotline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.siara-about-contact-hotline:hover {
+  transform: translateY(-1px);
+}
+
+.siara-about-hotline-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #20282d;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.siara-about-contact-hotline:hover .siara-about-hotline-icon {
+  background: #20282d;
+  color: #ffffff;
+  border-color: #20282d;
+}
+
+.siara-about-hotline-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-about-hotline-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.siara-about-hotline-number {
+  font-size: 15px;
+  font-weight: 700;
+  color: #20282d;
+  line-height: 1.25;
+}
+
+/* --- Responsive Layout Rules --- */
+@media (max-width: 1199px) {
+  .siara-about-headline {
+    font-size: 36px;
+  }
+  .siara-about-card-main img {
+    height: 320px;
+  }
+  .siara-about-card-accent img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 991px) {
+  .siara-about-showcase {
+    min-height: auto;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+  }
+  .siara-about-card-main {
+    width: 90%;
+  }
+  .siara-about-card-accent {
+    width: 55%;
+    top: 110px;
+  }
+  .siara-about-headline {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-about-card-main {
+    width: 100%;
+  }
+  .siara-about-card-main img {
+    height: 240px;
+  }
+  .siara-about-card-accent {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-top: 16px;
+    border: none;
+  }
+  .siara-about-card-accent img {
+    height: 240px;
+  }
+  .siara-about-stats-floating {
+    position: static;
+    margin-top: 16px;
+    width: 100%;
+  }
+  .siara-about-headline {
+    font-size: 26px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Interactive Capabilities Showcase: Split-Screen Live Stage
+   -------------------------------------------------------------------------- */
+.siara-showcase-section {
+  position: relative !important;
+  background: #fbfcfd !important;
+  border-top: 1px solid #edf2f7 !important;
+  overflow: hidden !important;
+}
+
+/* Division Switcher Pills */
+.siara-showcase-tabs {
+  width: 100%;
+}
+
+.siara-tabs-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+}
+
+.siara-showcase-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  outline: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.siara-showcase-tab:hover {
+  color: #20282d;
+}
+
+.siara-showcase-tab.active {
+  color: #ffffff;
+}
+
+.siara-tab-bg-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #20282d;
+  box-shadow: 0 4px 14px rgba(32, 40, 45, 0.22);
+  z-index: -1;
+}
+
+.siara-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.08);
+  color: #64748b;
+  line-height: 1;
+}
+
+.siara-tab-count.active-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* --- Left Column: Sticky Live Stage --- */
+.siara-showcase-stage-sticky {
+  position: sticky;
+  top: 110px;
+  z-index: 10;
+}
+
+.siara-stage-card {
+  background: #20282d;
+  border-radius: 22px;
+  padding: 34px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(32, 40, 45, 0.22);
+  color: #ffffff;
+}
+
+.siara-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siara-stage-division-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #60a5fa;
+  text-transform: uppercase;
+}
+
+.siara-stage-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.siara-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b8a7b;
+  box-shadow: 0 0 0 2px rgba(11, 138, 123, 0.35);
+}
+
+.siara-stage-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.siara-stage-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.siara-stage-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 22px;
+}
+
+.siara-stage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.siara-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.siara-tag-pill i,
+.siara-tag-pill .siara-icon {
+  color: #0b8a7b;
+  font-size: 10px;
+}
+
+.siara-stage-footer {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siara-stage-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #20282d !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.siara-stage-cta-btn:hover {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.siara-btn-arrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.siara-btn-arrow-icon svg {
+  fill: currentColor;
+}
+
+.siara-stage-cta-btn:hover .siara-btn-arrow-icon {
+  animation: siaraArrowNudgeDiagonal 0.8s ease-in-out infinite;
+}
+
+/* --- Right Column: Interactive List --- */
+.siara-showcase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.siara-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-decoration: none !important;
+}
+
+.siara-list-item:hover {
+  border-color: #20282d;
+  background: #f8fafc;
+  transform: translateX(6px);
+}
+
+.siara-list-item.selected {
+  background: #ffffff;
+  border-color: #20282d;
+  box-shadow: 0 10px 30px rgba(32, 40, 45, 0.08);
+  transform: translateX(8px);
+}
+
+.siara-list-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.siara-list-index {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  min-width: 24px;
+  transition: color 0.2s ease;
+}
+
+.siara-list-item.selected .siara-list-index,
+.siara-list-item:hover .siara-list-index {
+  color: #20282d;
+}
+
+.siara-list-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-list-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 2px;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.siara-list-item.selected .siara-list-name,
+.siara-list-item:hover .siara-list-name {
+  color: #0b8a7b;
+}
+
+.siara-list-preview-desc {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.siara-list-right {
+  display: flex;
+  align-items: center;
+}
+
+.siara-list-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #64748b;
+  transition: all 0.25s ease;
+}
+
+.siara-list-item.selected .siara-list-arrow,
+.siara-list-item:hover .siara-list-arrow {
+  background: #20282d;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Bottom Strip */
+.siara-showcase-bottom-strip {
+  width: 100%;
+}
+
+/* Responsive Rules */
+@media (max-width: 991px) {
+  .siara-showcase-stage-sticky {
+    position: static;
+    margin-bottom: 30px;
+  }
+  .siara-stage-card {
+    padding: 26px 20px;
+  }
+  .siara-list-item {
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-tabs-pill-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 14px;
+  }
+  .siara-showcase-tab {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+  .siara-list-left {
+    gap: 12px;
+  }
+  .siara-list-name {
+    font-size: 15px;
+  }
+  .siara-list-preview-desc {
+    display: none;
+  }
+}
+
+/* ServiceAreaThree hover overlay for crisp white text contrast */
+.td-service-3-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 23, 28, 0.72) 0%, rgba(16, 23, 28, 0.85) 100%);
+  pointer-events: none;
+}
+
+.td-service-3-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.td-service-3-title {
+  font-size: clamp(28px, 2.05vw, 36px) !important;
+  line-height: 1.2 !important;
+}
+
+/* Auto-slide active card state (mirrors :hover in main.css) */
+.td-service-3-item.is-active::before {
+  width: 0;
+  left: auto;
+  right: 0;
+}
+
+.td-service-3-item.is-active .td-service-3-thumb {
+  opacity: 1;
+}
+
+.td-service-3-item.is-active .td-service-3-para p {
+  opacity: 0.85;
+  visibility: visible;
+}
+
+.td-service-3-item.is-active .td-service-3-title,
+.td-service-3-item.is-active .td-service-3-title .grey {
+  color: var(--td-common-white);
+}
+
+.td-service-3-item.is-active .td-service-3-number h2 {
+  -webkit-text-fill-color: var(--td-common-white);
+  -webkit-text-stroke-color: var(--td-common-white);
+}
+
+/* --------------------------------------------------------------------------
+   12. VideoAreaThree — Capabilities & Execution Stage Redesign
+   -------------------------------------------------------------------------- */
+.siara-showcase-reel-section {
+  background: #ffffff;
+}
+
+.siara-reel-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #141a1e;
+  box-shadow: 0 28px 60px rgba(15, 23, 28, 0.16);
+  border: 1px solid rgba(32, 40, 45, 0.12);
+}
+
+.siara-reel-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.siara-reel-frame:hover .siara-reel-bg-img {
+  transform: scale(1.03);
+}
+
+.siara-reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 28, 0.42) 0%,
+    rgba(15, 23, 28, 0.62) 48%,
+    rgba(15, 23, 28, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.siara-reel-content {
+  position: relative;
+  z-index: 2;
+  padding: 34px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 48px;
+}
+
+.siara-reel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.siara-reel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.siara-reel-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0b8a7b;
+  box-shadow: 0 0 0 3px rgba(11, 138, 123, 0.35);
+}
+
+.siara-reel-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #20282d !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-reel-explore-link:hover {
+  background: #0b8a7b;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.siara-reel-bottom {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: end;
+}
+
+.siara-reel-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+
+.siara-reel-desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 0;
+  max-width: 520px;
+  min-height: 52px;
+}
+
+.siara-reel-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.siara-reel-pillar-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.siara-reel-pillar-btn:hover,
+.siara-reel-pillar-btn.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #20282d;
+  transform: translateY(-2px);
+}
+
+.siara-reel-pillar-step {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b8a7b;
+  background: rgba(11, 138, 123, 0.16);
+  padding: 3px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.siara-reel-pillar-btn.is-active .siara-reel-pillar-step {
+  background: rgba(11, 138, 123, 0.12);
+  color: #0b8a7b;
+}
+
+.siara-reel-pillar-label {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+.siara-reel-pillar-icon {
+  font-size: 14px;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+  .siara-reel-bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .siara-reel-frame {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-reel-content {
+    padding: 24px 20px;
+    gap: 32px;
+  }
+  .siara-reel-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. TextSliderOne — Dual-Track Agency Marquee Redesign
+   -------------------------------------------------------------------------- */
+.siara-marquee-section {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(32, 40, 45, 0.08);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-marquee-band {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+}
+
+.siara-marquee-dark {
+  background: #20282d;
+  padding: 28px 0;
+}
+
+.siara-marquee-light {
+  background: #f8fafc;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.siara-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: siara-marquee-scroll 34s linear infinite;
+}
+
+.siara-marquee-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+
+.siara-marquee-band:hover .siara-marquee-track {
+  animation-play-state: paused;
+}
+
+.siara-marquee-track.is-reduced {
+  animation: none;
+}
+
+@keyframes siara-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.siara-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.siara-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.siara-marquee-word {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.siara-marquee-word.is-solid {
+  color: #ffffff;
+}
+
+.siara-marquee-word.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.42);
+}
+
+.siara-marquee-sep {
+  color: #0b8a7b;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.siara-marquee-pills-group {
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.siara-marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #20282d !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.siara-marquee-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b8a7b;
+}
+
+.siara-marquee-pill i,
+.siara-marquee-pill .siara-icon {
+  font-size: 11px;
+  color: #64748b;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.siara-marquee-pill:hover {
+  border-color: #0b8a7b;
+  background: #eff6f5;
+  color: #0b8a7b !important;
+  transform: translateY(-1px);
+}
+
+.siara-marquee-pill:hover i,
+.siara-marquee-pill:hover .siara-icon {
+  color: #0b8a7b;
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   14. PortfolioThree — Modern Case Study Grid Redesign
+   -------------------------------------------------------------------------- */
+.siara-portfolio-section {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-portfolio-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.siara-portfolio-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(15, 23, 28, 0.08);
+  border-color: rgba(11, 138, 123, 0.35);
+}
+
+.siara-portfolio-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #141a1e;
+}
+
+.siara-portfolio-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.siara-portfolio-card:hover .siara-portfolio-thumb img {
+  transform: scale(1.06);
+}
+
+.siara-portfolio-cat-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #20282d;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.siara-portfolio-sample-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(32, 40, 45, 0.78);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.siara-portfolio-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.siara-portfolio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.siara-portfolio-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0b8a7b;
+  background: rgba(11, 138, 123, 0.08);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.siara-portfolio-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #20282d;
+  margin-bottom: 10px;
+}
+
+.siara-portfolio-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-portfolio-card:hover .siara-portfolio-title a {
+  color: #0b8a7b;
+}
+
+.siara-portfolio-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #52606d;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.siara-portfolio-footer {
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.siara-portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #20282d !important;
+  text-decoration: none;
+  transition: color 0.18s ease, gap 0.18s ease;
+}
+
+.siara-portfolio-card:hover .siara-portfolio-link {
+  color: #0b8a7b !important;
+  gap: 12px;
+}
+
+.siara-portfolio-swiper {
+  overflow: visible !important;
+  padding: 8px 2px 16px;
+}
+
+.siara-portfolio-corner-arrow {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #20282d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0;
+  transform: translate(6px, 6px) scale(0.9);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 20px rgba(15, 23, 28, 0.16);
+}
+
+.siara-portfolio-card:hover .siara-portfolio-corner-arrow {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  background: #0b8a7b;
+  color: #ffffff;
+}
+
+.siara-portfolio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.siara-portfolio-sample-inline {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.siara-carousel-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.siara-carousel-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #20282d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.siara-carousel-nav-btn:hover {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.siara-portfolio-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.siara-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.siara-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.siara-carousel-dot.is-active {
+  width: 28px;
+  background: #0b8a7b;
+}
+
+/* --------------------------------------------------------------------------
+   15. SubscribeOne — Modern Dark-Slate Conversion Banner
+   -------------------------------------------------------------------------- */
+.siara-subscribe-section {
+  background: #ffffff;
+}
+
+.siara-subscribe-card {
+  position: relative;
+  background: linear-gradient(135deg, #20282d 0%, #161d21 100%);
+  border-radius: 24px;
+  padding: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 28px 60px rgba(15, 23, 28, 0.16);
+}
+
+.siara-subscribe-glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 138, 123, 0.24) 0%, rgba(11, 138, 123, 0) 70%);
+  pointer-events: none;
+}
+
+.siara-subscribe-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #141a1e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.siara-subscribe-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.siara-subscribe-media-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 28, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.siara-subscribe-eyebrow-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.siara-subscribe-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.siara-subscribe-title-accent {
+  text-decoration: underline;
+  text-decoration-color: #0b8a7b;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 3px;
+}
+
+.siara-subscribe-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 540px;
+}
+
+.siara-subscribe-input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 6px 6px 6px 16px;
+  gap: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.siara-subscribe-input-group:focus-within {
+  border-color: #0b8a7b;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.siara-subscribe-input-icon {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.siara-subscribe-input-group input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 14.5px;
+  height: 44px;
+}
+
+.siara-subscribe-input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.siara-subscribe-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: none;
+  background: #0b8a7b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-subscribe-submit-btn:hover:not(:disabled) {
+  background: #0da190;
+  transform: translateY(-1px);
+}
+
+.siara-subscribe-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.siara-subscribe-error {
+  margin-top: 10px;
+  color: #fda4af;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.siara-subscribe-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(11, 138, 123, 0.18);
+  border: 1px solid rgba(11, 138, 123, 0.45);
+  color: #ffffff;
+  font-size: 13.5px;
+}
+
+.siara-subscribe-success-msg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.siara-subscribe-reset-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  text-decoration: underline;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.siara-subscribe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.siara-subscribe-meta i,
+.siara-subscribe-meta .siara-icon {
+  color: #0b8a7b;
+  margin-right: 4px;
+}
+
+.siara-subscribe-contact-link {
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-left: auto;
+}
+
+.siara-subscribe-contact-link:hover {
+  color: #5eead4 !important;
+}
+
+@media (max-width: 767px) {
+  .siara-subscribe-card {
+    padding: 26px 20px;
+  }
+  .siara-subscribe-input-group {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+  .siara-subscribe-input-icon {
+    display: none;
+  }
+  .siara-subscribe-submit-btn {
+    justify-content: center;
+    width: 100%;
+  }
+  .siara-subscribe-contact-link {
+    margin-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. ChooseOne — Modern 4-Column Benefit Grid Redesign
+   -------------------------------------------------------------------------- */
+.siara-choose-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-choose-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.siara-choose-card:hover {
+  border-color: rgba(11, 138, 123, 0.4);
+  box-shadow: 0 20px 40px rgba(15, 23, 28, 0.07);
+}
+
+.siara-choose-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.siara-choose-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(11, 138, 123, 0.1);
+  color: #0b8a7b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.siara-choose-card:hover .siara-choose-icon-box {
+  background: #0b8a7b;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.siara-choose-step {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+  transition: color 0.22s ease;
+}
+
+.siara-choose-card:hover .siara-choose-step {
+  color: #0b8a7b;
+}
+
+.siara-choose-card-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #20282d;
+  margin-bottom: 10px;
+}
+
+.siara-choose-card-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-choose-card:hover .siara-choose-card-title a {
+  color: #0b8a7b;
+}
+
+.siara-choose-card-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #52606d;
+  margin-bottom: 0;
+}
+
+/* Interactive Spotlight + Selector Layout */
+.siara-choose-spotlight {
+  height: 100%;
+  background: linear-gradient(155deg, #20282d 0%, #161d21 100%);
+  border-radius: 22px;
+  padding: 34px 30px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 52px rgba(15, 23, 28, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-choose-spotlight-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.siara-choose-spot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.siara-choose-spot-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 138, 123, 0.18);
+  border: 1px solid rgba(11, 138, 123, 0.4);
+  color: #5eead4;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.siara-choose-spot-counter {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.siara-choose-spot-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #0b8a7b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.siara-choose-spot-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.siara-choose-spot-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 24px;
+}
+
+.siara-choose-spot-list {
+  list-style: none;
+  padding: 20px 0 0;
+  margin: 0 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+
+.siara-choose-spot-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.siara-choose-spot-list li i,
+.siara-choose-spot-list li .siara-icon {
+  color: #5eead4;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.siara-choose-spot-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.siara-choose-spot-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #20282d !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.siara-choose-spot-cta:hover {
+  background: #0b8a7b;
+  color: #ffffff !important;
+}
+
+.siara-choose-spot-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.siara-choose-arrow-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.siara-choose-arrow-btn:hover {
+  background: #0b8a7b;
+  border-color: #0b8a7b;
+}
+
+.siara-choose-selector {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siara-choose-selector:hover {
+  border-color: rgba(11, 138, 123, 0.45);
+  box-shadow: 0 12px 26px rgba(15, 23, 28, 0.06);
+}
+
+.siara-choose-selector.is-selected {
+  background: #eff6f5;
+  border-color: #0b8a7b;
+  box-shadow: 0 14px 30px rgba(11, 138, 123, 0.12);
+}
+
+.siara-choose-selector.is-selected .siara-choose-icon-box {
+  background: #0b8a7b;
+  color: #ffffff;
+}
+
+.siara-choose-selector.is-selected .siara-choose-step {
+  color: #0b8a7b;
+}
+
+.siara-choose-selector-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.siara-choose-selector-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 6px;
+}
+
+.siara-choose-selector-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #52606d;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   17. FaqTwo — 2-Column Interactive FAQ Redesign
+   -------------------------------------------------------------------------- */
+.siara-faq-section {
+  background: #ffffff;
+}
+
+.siara-faq-sticky {
+  position: sticky;
+  top: 110px;
+}
+
+.siara-faq-lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #52606d;
+}
+
+.siara-faq-help-card {
+  background: linear-gradient(145deg, #20282d 0%, #161d21 100%);
+  border-radius: 18px;
+  padding: 28px 26px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 44px rgba(15, 23, 28, 0.12);
+}
+
+.siara-faq-help-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(11, 138, 123, 0.18);
+  color: #5eead4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.siara-faq-help-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.siara-faq-help-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  margin-bottom: 20px;
+}
+
+.siara-faq-help-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: #0b8a7b;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-faq-help-cta:hover {
+  background: #0da190;
+  transform: translateY(-1px);
+}
+
+.siara-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.siara-faq-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.siara-faq-item.is-open {
+  background: #ffffff;
+  border-color: rgba(11, 138, 123, 0.45);
+  box-shadow: 0 16px 34px rgba(15, 23, 28, 0.06);
+}
+
+.siara-faq-item-heading {
+  margin: 0;
+}
+
+.siara-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.siara-faq-num {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.siara-faq-item.is-open .siara-faq-num {
+  color: #0b8a7b;
+}
+
+.siara-faq-question {
+  flex: 1;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #20282d;
+}
+
+.siara-faq-toggle-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #20282d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.siara-faq-item.is-open .siara-faq-toggle-icon {
+  background: #0b8a7b;
+  border-color: #0b8a7b;
+  color: #ffffff;
+}
+
+.siara-faq-answer {
+  padding: 0 24px 22px 58px;
+}
+
+.siara-faq-answer p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #52606d;
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .siara-faq-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-faq-trigger {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+  .siara-faq-question {
+    font-size: 15.5px;
+  }
+  .siara-faq-answer {
+    padding: 0 16px 18px 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. MapOne — Interactive Global Delivery Map Redesign
+   -------------------------------------------------------------------------- */
+.siara-map-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.siara-map-lead {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #52606d;
+}
+
+.siara-map-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(15, 23, 28, 0.06);
+}
+
+.siara-map-pills-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+}
+
+.siara-map-region-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.siara-map-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+  transition: background-color 0.18s ease;
+}
+
+.siara-map-region-pill:hover,
+.siara-map-region-pill.is-active {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+.siara-map-region-pill:hover .siara-map-pill-dot,
+.siara-map-region-pill.is-active .siara-map-pill-dot {
+  background: #5eead4;
+}
+
+.siara-map-canvas {
+  position: relative;
+  padding: 20px;
+  background: linear-gradient(160deg, #171e23 0%, #1d262c 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.siara-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.siara-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.siara-map-pin-core {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #94a3b8;
+  border: 2.5px solid #171e23;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.siara-map-pin-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(94, 234, 212, 0.65);
+  background: rgba(11, 138, 123, 0.22);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: all 0.25s ease;
+}
+
+.siara-map-pin.is-active {
+  z-index: 4;
+}
+
+.siara-map-pin.is-active .siara-map-pin-core,
+.siara-map-pin:hover .siara-map-pin-core {
+  background: #5eead4;
+  transform: scale(1.25);
+}
+
+.siara-map-pin.is-active .siara-map-pin-ring {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.siara-map-pin-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%) translateY(4px);
+  background: #ffffff;
+  color: #20282d;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.siara-map-pin.is-active .siara-map-pin-label,
+.siara-map-pin:hover .siara-map-pin-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.siara-map-info-bar {
+  padding: 18px 24px;
+  background: #20282d;
+  color: #ffffff;
+}
+
+.siara-map-info-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.siara-map-info-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.siara-map-info-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 138, 123, 0.22);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  color: #5eead4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.siara-map-info-role {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.siara-map-info-note {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.siara-map-info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #20282d !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.siara-map-info-link:hover {
+  background: #0b8a7b;
+  color: #ffffff !important;
+}
+
+@media (max-width: 575px) {
+  .siara-map-pills-bar,
+  .siara-map-info-bar {
+    padding: 16px;
+  }
+  .siara-map-canvas {
+    padding: 16px 12px;
+  }
+  .siara-map-pin-label {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. ContactThree — Modern Inquiry & Hub Section Redesign
+   -------------------------------------------------------------------------- */
+.siara-contact-section {
+  background: #ffffff;
+}
+
+.siara-contact-lead {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #52606d;
+}
+
+.siara-contact-hub-card {
+  display: flex;
+  align-items: stretch;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siara-contact-hub-card:hover {
+  border-color: rgba(11, 138, 123, 0.35);
+  box-shadow: 0 14px 32px rgba(15, 23, 28, 0.06);
+}
+
+.siara-contact-hub-thumb {
+  width: 150px;
+  flex-shrink: 0;
+  background: #141a1e;
+}
+
+.siara-contact-hub-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.siara-contact-hub-body {
+  padding: 20px 22px;
+  flex: 1;
+  min-width: 0;
+}
+
+.siara-contact-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.siara-contact-hub-city {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #20282d;
+  margin: 0;
+}
+
+.siara-contact-sample-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.siara-contact-hub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.siara-contact-hub-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #52606d;
+}
+
+.siara-contact-hub-list li i,
+.siara-contact-hub-list li .siara-icon {
+  color: #0b8a7b;
+  margin-top: 3px;
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.siara-contact-hub-list a {
+  color: #20282d;
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.siara-contact-hub-list a:hover {
+  color: #0b8a7b;
+}
+
+.siara-contact-hours-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #20282d;
+  color: #ffffff;
+}
+
+.siara-contact-hours-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(11, 138, 123, 0.22);
+  color: #5eead4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.siara-contact-hours-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.siara-contact-hours-value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.siara-contact-form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 36px 34px;
+  box-shadow: 0 22px 48px rgba(15, 23, 28, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.siara-contact-form-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 6px;
+}
+
+.siara-contact-form-subtitle {
+  font-size: 14px;
+  color: #52606d;
+  margin-bottom: 0;
+}
+
+.siara-contact-division-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.siara-contact-div-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.siara-contact-div-pill:hover {
+  border-color: #0b8a7b;
+  color: #0b8a7b;
+}
+
+.siara-contact-div-pill.is-active {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+.siara-contact-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #20282d;
+  margin-bottom: 7px;
+}
+
+.siara-contact-input,
+.siara-contact-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #20282d;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siara-contact-input:focus,
+.siara-contact-textarea:focus {
+  outline: none;
+  border-color: #0b8a7b;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(11, 138, 123, 0.12);
+}
+
+.siara-contact-textarea {
+  resize: vertical;
+  min-height: 118px;
+}
+
+.siara-contact-error {
+  color: #dc2626;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.siara-contact-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #eff6f5;
+  border: 1px solid rgba(11, 138, 123, 0.35);
+  color: #20282d;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.siara-contact-success-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.siara-contact-success-left i,
+.siara-contact-success-left .siara-icon {
+  color: #0b8a7b;
+  font-size: 18px;
+}
+
+.siara-contact-reset-btn {
+  background: #20282d;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.siara-contact-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.siara-contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 10px;
+  border: none;
+  background: #20282d;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-contact-submit-btn:hover:not(:disabled) {
+  background: #0b8a7b;
+  transform: translateY(-1px);
+}
+
+.siara-contact-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.siara-contact-privacy-note {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+@media (max-width: 575px) {
+  .siara-contact-hub-card {
+    flex-direction: column;
+  }
+  .siara-contact-hub-thumb {
+    width: 100%;
+    height: 160px;
+  }
+  .siara-contact-form-card {
+    padding: 24px 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. FooterFour — Modern Dark-Slate Agency Footer
+   -------------------------------------------------------------------------- */
+.siara-footer {
+  background: linear-gradient(180deg, #1a2126 0%, #13181c 100%);
+  color: #ffffff;
+  padding-top: 72px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siara-footer-cta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 30px 34px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 56px;
+}
+
+.siara-footer-cta-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5eead4;
+  margin-bottom: 6px;
+}
+
+.siara-footer-cta-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(20px, 2.1vw, 26px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.3;
+}
+
+.siara-footer-cta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.siara-footer-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #0b8a7b;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-footer-btn-primary:hover {
+  background: #0da190;
+  transform: translateY(-1px);
+}
+
+.siara-footer-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.siara-footer-btn-ghost:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.siara-footer-main {
+  padding-bottom: 52px;
+}
+
+.siara-footer-tagline {
+  font-size: 14.5px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.siara-footer-desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 22px;
+}
+
+.siara-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.siara-footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.siara-footer-social-btn:hover {
+  background: #0b8a7b;
+  border-color: #0b8a7b;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.siara-footer-heading {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.siara-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.siara-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.siara-footer-links a:hover {
+  color: #5eead4 !important;
+  transform: translateX(3px);
+}
+
+.siara-footer-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.siara-footer-all-link {
+  color: #5eead4 !important;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.siara-footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.siara-footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.siara-footer-contact-list li i,
+.siara-footer-contact-list li .siara-icon {
+  color: #5eead4;
+  margin-top: 3px;
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.siara-footer-contact-list a {
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: none;
+}
+
+.siara-footer-contact-list a:hover {
+  color: #5eead4 !important;
+}
+
+.siara-footer-newsletter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 8px;
+}
+
+.siara-footer-input-wrap {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 4px 4px 4px 12px;
+}
+
+.siara-footer-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+  height: 36px;
+}
+
+.siara-footer-input-wrap input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.siara-footer-input-wrap button {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: #0b8a7b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.siara-footer-input-wrap button:hover {
+  background: #0da190;
+}
+
+.siara-footer-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #fda4af;
+}
+
+.siara-footer-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(11, 138, 123, 0.18);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.siara-footer-reset-btn {
+  background: transparent;
+  border: none;
+  color: #5eead4;
+  text-decoration: underline;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.siara-footer-bottom {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.siara-footer-copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.siara-footer-copyright a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.siara-footer-bottom-tagline {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 575px) {
+  .siara-footer-cta-strip {
+    padding: 24px 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. AboutFive — About Page Intro & Studio Carousel Redesign
+   -------------------------------------------------------------------------- */
+.siara-about5-section {
+  background: #ffffff;
+}
+
+.siara-about5-lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #52606d;
+}
+
+.siara-about5-swiper {
+  overflow: visible !important;
+  padding: 6px 2px 14px;
+}
+
+.siara-about5-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #141a1e;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  box-shadow: 0 18px 40px rgba(15, 23, 28, 0.08);
+}
+
+.siara-about5-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.siara-about5-card:hover .siara-about5-img {
+  transform: scale(1.06);
+}
+
+.siara-about5-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 28, 0.12) 0%,
+    rgba(15, 23, 28, 0.45) 45%,
+    rgba(15, 23, 28, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.siara-about5-card-content {
+  position: absolute;
+  inset: 0;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.siara-about5-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.siara-about5-step {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.siara-about5-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #20282d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-about5-card:hover .siara-about5-arrow {
+  background: #0b8a7b;
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.siara-about5-card-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.siara-about5-card-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0;
+}
+
+.siara-about5-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.siara-about5-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.siara-about5-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.siara-about5-pill-step {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b8a7b;
+}
+
+.siara-about5-pill:hover {
+  border-color: #0b8a7b;
+  color: #20282d;
+}
+
+.siara-about5-pill.is-active {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+.siara-about5-pill.is-active .siara-about5-pill-step {
+  color: #5eead4;
+}
+
+.siara-about5-card.is-active {
+  border-color: #0b8a7b;
+  box-shadow: 0 24px 48px rgba(11, 138, 123, 0.18);
+}
+
+.siara-about5-count-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 138, 123, 0.85);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.siara-about5-service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.siara-about5-service-tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   22. Breadcrumb / Inner Page Hero Redesign
+   -------------------------------------------------------------------------- */
+.siara-inner-hero {
+  position: relative;
+  padding: 165px 0 84px;
+  background: #171e23;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siara-inner-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.siara-inner-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(20, 26, 30, 0.94) 0%, rgba(32, 40, 45, 0.84) 100%);
+  pointer-events: none;
+}
+
+.siara-inner-hero-glow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 138, 123, 0.24) 0%, rgba(11, 138, 123, 0) 70%);
+  pointer-events: none;
+}
+
+.siara-breadcrumb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.siara-breadcrumb-home {
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-breadcrumb-home:hover {
+  color: #5eead4 !important;
+}
+
+.siara-breadcrumb-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.siara-breadcrumb-current {
+  color: #5eead4;
+}
+
+.siara-inner-hero-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(38px, 4.6vw, 60px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.siara-inner-hero-dot {
+  color: #0b8a7b;
+}
+
+.siara-inner-hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 640px;
+}
+
+.siara-inner-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .siara-inner-hero {
+    padding: 135px 0 60px;
+  }
+}
+
+.siara-inner-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.siara-inner-hero-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.siara-inner-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.siara-inner-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.siara-inner-card-total {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5eead4;
+  background: rgba(11, 138, 123, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.siara-inner-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.siara-inner-div-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.25s ease;
+}
+
+.siara-inner-tile-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgba(11, 138, 123, 0.2);
+  border: 1px solid rgba(94, 234, 212, 0.5);
+  box-shadow: inset 0 0 18px rgba(11, 138, 123, 0.22);
+  pointer-events: none;
+}
+
+.siara-inner-div-tile.is-active {
+  transform: translateY(-2px);
+}
+
+.siara-inner-div-tile.is-active .siara-inner-div-arrow {
+  color: #5eead4;
+  transform: translate(2px, -2px);
+}
+
+.siara-inner-div-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.siara-inner-div-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5eead4;
+}
+
+.siara-inner-div-arrow {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.siara-inner-div-tile:hover .siara-inner-div-arrow {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.siara-inner-div-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.siara-inner-div-count {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 480px) {
+  .siara-inner-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3D Stacked Card Deck in Inner Hero */
+.siara-deck-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+}
+
+.siara-deck-stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 245px;
+  perspective: 1100px;
+  margin-right: 60px;
+}
+
+.siara-deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 24px 26px;
+  background: linear-gradient(135deg, #0e9e8d 0%, #0b7a6d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.34);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.siara-deck-card:not(.is-front) {
+  background: linear-gradient(135deg, #0b8a7b 0%, #08685d 100%);
+}
+
+.siara-deck-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.siara-deck-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b8a7b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+.siara-deck-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+.siara-deck-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.siara-deck-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.siara-deck-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.siara-deck-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.siara-deck-link:hover {
+  background: #20282d;
+}
+
+.siara-deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 22px;
+  margin-right: 60px;
+}
+
+.siara-deck-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.siara-deck-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.siara-deck-dot.is-active {
+  width: 24px;
+  background: #5eead4;
+}
+
+@media (max-width: 991px) {
+  .siara-deck-wrapper {
+    padding-top: 56px;
+  }
+  .siara-deck-stage,
+  .siara-deck-controls {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-deck-stage {
+    max-width: 310px;
+    height: 250px;
+  }
+  .siara-deck-card {
+    padding: 20px;
+  }
+  .siara-deck-title {
+    font-size: 17px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   23. HistoryOne — Interactive Roadmap & Timeline Redesign
+   -------------------------------------------------------------------------- */
+.siara-history-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-history-sticky {
+  position: sticky;
+  top: 110px;
+}
+
+.siara-history-lead {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #52606d;
+}
+
+.siara-history-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.siara-history-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.siara-history-step-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b8a7b;
+}
+
+.siara-history-step-btn:hover {
+  border-color: #0b8a7b;
+  color: #20282d;
+}
+
+.siara-history-step-btn.is-active {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+.siara-history-step-btn.is-active .siara-history-step-num {
+  color: #5eead4;
+}
+
+.siara-history-timeline {
+  position: relative;
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.siara-history-timeline::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.siara-history-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 26px 28px;
+  cursor: pointer;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.siara-history-card:hover,
+.siara-history-card.is-active {
+  border-color: rgba(11, 138, 123, 0.45);
+  box-shadow: 0 18px 36px rgba(15, 23, 28, 0.06);
+  transform: translateX(4px);
+}
+
+.siara-history-node {
+  position: absolute;
+  left: -34px;
+  top: 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #64748b;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+
+.siara-history-card.is-active .siara-history-node,
+.siara-history-card:hover .siara-history-node {
+  background: #0b8a7b;
+  border-color: #0b8a7b;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(11, 138, 123, 0.16);
+}
+
+.siara-history-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.siara-history-phase {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0b8a7b;
+}
+
+.siara-history-sample {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.siara-history-card-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 8px;
+}
+
+.siara-history-card-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #52606d;
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .siara-history-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-history-timeline {
+    padding-left: 26px;
+  }
+  .siara-history-timeline::before {
+    left: 10px;
+  }
+  .siara-history-node {
+    left: -26px;
+    width: 22px;
+    height: 22px;
+    font-size: 9.5px;
+  }
+  .siara-history-card {
+    padding: 20px 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   24. TeamFour — Modern Advisory & Leadership Grid Redesign
+   -------------------------------------------------------------------------- */
+.siara-team-section {
+  background: #ffffff;
+}
+
+.siara-team-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.siara-team-card:hover {
+  border-color: rgba(11, 138, 123, 0.4);
+  box-shadow: 0 20px 42px rgba(15, 23, 28, 0.08);
+}
+
+.siara-team-thumb {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  background: #141a1e;
+}
+
+.siara-team-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.siara-team-card:hover .siara-team-thumb img {
+  transform: scale(1.06);
+}
+
+.siara-team-sample-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(32, 40, 45, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.siara-team-socials {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(23, 30, 35, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.siara-team-card:hover .siara-team-socials {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.siara-team-socials a {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.siara-team-socials a:hover {
+  background: #0b8a7b;
+  transform: translateY(-1px);
+}
+
+.siara-team-body {
+  padding: 20px 22px;
+  background: #ffffff;
+  flex: 1;
+}
+
+.siara-team-name {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 4px;
+}
+
+.siara-team-role {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0b8a7b;
+}
+
+/* --------------------------------------------------------------------------
+   25. BrandTwo — Partner & Ecosystem Grid Redesign
+   -------------------------------------------------------------------------- */
+.siara-brands-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.siara-brands-lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #52606d;
+  max-width: 560px;
+}
+
+.siara-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.siara-brand-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.siara-brand-card:hover {
+  border-color: rgba(11, 138, 123, 0.4);
+  box-shadow: 0 18px 36px rgba(15, 23, 28, 0.06);
+}
+
+.siara-brand-logo-box {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.siara-brand-logo-box img {
+  max-height: 44px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.siara-brand-card:hover .siara-brand-logo-box img {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.siara-brand-sample-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.siara-brands-cta-bar {
+  background: linear-gradient(135deg, #20282d 0%, #161d21 100%);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 44px rgba(15, 23, 28, 0.12);
+}
+
+.siara-brands-cta-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.siara-brands-cta-desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+@media (max-width: 1199px) {
+  .siara-brands-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .siara-brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .siara-brands-cta-bar {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .siara-brands-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   26. ServicesDirectory — Interactive 4-Division & 33-Service Explorer
+   -------------------------------------------------------------------------- */
+.siara-dir-section {
+  background: #ffffff;
+}
+
+.siara-dir-lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #52606d;
+}
+
+.siara-dir-div-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.siara-dir-div-card:hover,
+.siara-dir-div-card.is-selected {
+  background: #ffffff;
+  border-color: #0b8a7b;
+  box-shadow: 0 18px 36px rgba(15, 23, 28, 0.07);
+}
+
+.siara-dir-div-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.siara-dir-count-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.siara-dir-div-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 8px;
+}
+
+.siara-dir-div-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.siara-dir-div-title a:hover {
+  color: #0b8a7b;
+}
+
+.siara-dir-div-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #52606d;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.siara-dir-div-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.siara-dir-filter-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b8a7b;
+  cursor: pointer;
+}
+
+.siara-dir-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #20282d !important;
+  text-decoration: none;
+}
+
+.siara-dir-page-link:hover {
+  color: #0b8a7b !important;
+}
+
+.siara-dir-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.siara-dir-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.siara-dir-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.siara-dir-tab:hover {
+  border-color: #0b8a7b;
+  color: #20282d;
+}
+
+.siara-dir-tab.is-active {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff;
+}
+
+.siara-dir-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 280px;
+  flex: 0 1 340px;
+}
+
+.siara-dir-search > i,
+.siara-dir-search > .siara-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.siara-dir-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 38px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #20282d;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.siara-dir-search input:focus {
+  outline: none;
+  border-color: #0b8a7b;
+  box-shadow: 0 0 0 3px rgba(11, 138, 123, 0.12);
+}
+
+.siara-dir-search-clear {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.siara-dir-group-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #20282d;
+}
+
+.siara-dir-group-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0b8a7b;
+  margin-bottom: 4px;
+}
+
+.siara-dir-group-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #20282d;
+}
+
+.siara-dir-group-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #20282d !important;
+  text-decoration: none;
+}
+
+.siara-dir-group-link:hover {
+  color: #0b8a7b !important;
+}
+
+.siara-dir-service-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.siara-dir-service-card:hover {
+  background: #ffffff;
+  border-color: rgba(11, 138, 123, 0.45);
+  box-shadow: 0 16px 32px rgba(15, 23, 28, 0.06);
+}
+
+.siara-dir-svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.siara-dir-svc-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.siara-dir-svc-cat {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0b8a7b;
+  background: rgba(11, 138, 123, 0.08);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.siara-dir-svc-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #20282d;
+  margin-bottom: 8px;
+}
+
+.siara-dir-svc-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.siara-dir-service-card:hover .siara-dir-svc-title a {
+  color: #0b8a7b;
+}
+
+.siara-dir-svc-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #52606d;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.siara-dir-svc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #20282d !important;
+  text-decoration: none;
+}
+
+.siara-dir-service-card:hover .siara-dir-svc-link {
+  color: #0b8a7b !important;
+}
+
+.siara-dir-empty {
+  text-align: center;
+  padding: 48px 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: #52606d;
+}
+
+@media (max-width: 767px) {
+  .siara-dir-search {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   27. CategoryPage — Division Overview & Sticky Sidebar Redesign
+   -------------------------------------------------------------------------- */
+.siara-cat-page-area {
+  background: #ffffff;
+}
+
+.siara-cat-overview-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.siara-cat-overview-thumb {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  max-height: 360px;
+  background: #141a1e;
+}
+
+.siara-cat-overview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.siara-cat-overview-badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 26, 30, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.siara-cat-overview-desc {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #52606d;
+}
+
+.siara-cat-sidebar {
+  position: sticky;
+  top: 110px;
+}
+
+.siara-cat-widget {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(15, 23, 28, 0.04);
+}
+
+.siara-cat-inquiry-widget {
+  background: #f8fafc;
+}
+
+.siara-cat-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-cat-widget-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #20282d;
+  margin: 0;
+}
+
+.siara-cat-widget-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0b8a7b;
+  background: rgba(11, 138, 123, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.siara-cat-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.siara-cat-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: #334155 !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.siara-cat-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.siara-cat-nav-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.siara-cat-nav-link:hover {
+  background: #f1f5f9;
+  color: #20282d !important;
+}
+
+.siara-cat-nav-link.is-active {
+  background: #20282d;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.siara-cat-nav-link.is-active .siara-cat-nav-num {
+  color: #5eead4;
+}
+
+.siara-cat-widget-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.siara-cat-back-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b8a7b !important;
+  text-decoration: none;
+}
+
+.siara-cat-back-link:hover {
+  text-decoration: underline;
+}
+
+.siara-cat-inquiry-sub {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #52606d;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 991px) {
+  .siara-cat-sidebar {
+    position: static;
+  }
+}
+
+/* Section 2: Service Detail Cards */
+.siara-cat-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.siara-cat-detail-card {
+  scroll-margin-top: 130px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 28px rgba(15, 23, 28, 0.03);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.siara-cat-detail-card.is-active,
+.siara-cat-detail-card:hover {
+  border-color: rgba(11, 138, 123, 0.4);
+  box-shadow: 0 18px 40px rgba(15, 23, 28, 0.06);
+}
+
+.siara-cat-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.siara-cat-detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.siara-cat-detail-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #20282d;
+  color: #5eead4;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.siara-cat-detail-card.is-active .siara-cat-detail-num {
+  background: #0b8a7b;
+  color: #ffffff;
+}
+
+.siara-cat-detail-kicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b8a7b;
+  margin-bottom: 3px;
+}
+
+.siara-cat-detail-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #20282d;
+  line-height: 1.25;
+}
+
+.siara-cat-detail-inquire {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #20282d !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.siara-cat-detail-inquire:hover {
+  background: #20282d;
+  border-color: #20282d;
+  color: #ffffff !important;
+}
+
+.siara-cat-detail-summary {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #334155;
+  margin-bottom: 22px;
+}
+
+.siara-cat-info-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.siara-cat-info-label {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 6px;
+}
+
+.siara-cat-info-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #52606d;
+}
+
+.siara-cat-included-box {
+  background: #eff6f5;
+  border: 1px solid rgba(11, 138, 123, 0.2);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.siara-cat-included-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b8a7b;
+  margin-bottom: 14px;
+}
+
+.siara-cat-included-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+.siara-cat-included-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #20282d;
+  font-weight: 500;
+}
+
+.siara-cat-included-list li i,
+.siara-cat-included-list li .siara-icon {
+  color: #0b8a7b;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .siara-cat-detail-card {
+    padding: 22px 18px;
+  }
+  .siara-cat-included-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section 4: Cross-Category Bottom CTA */
+.siara-cat-cross-cta {
+  background: radial-gradient(
+      circle at top right,
+      rgba(11, 138, 123, 0.22),
+      transparent 55%
+    ),
+    #20282d;
+  border-radius: 22px;
+  padding: 40px 34px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siara-cat-cross-header {
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+
+.siara-cat-cross-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5eead4;
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.siara-cat-cross-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.siara-cat-cross-accent {
+  color: #5eead4;
+}
+
+.siara-cat-cross-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.siara-cat-cross-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.siara-cat-cross-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.siara-cat-cross-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(94, 234, 212, 0.45);
+  color: #ffffff;
+}
+
+.siara-cat-cross-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.siara-cat-cross-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5eead4;
+  background: rgba(11, 138, 123, 0.22);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.siara-cat-cross-arrow {
+  font-size: 15px;
+  color: #94a3b8;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-cat-cross-card:hover .siara-cat-cross-arrow {
+  color: #5eead4;
+  transform: translate(2px, -2px);
+}
+
+.siara-cat-cross-card-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.siara-cat-cross-card-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #94a3b8;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.siara-cat-cross-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.siara-cat-cross-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  color: #20282d;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.siara-cat-cross-btn-primary:hover {
+  background: #5eead4;
+  color: #20282d;
+}
+
+.siara-cat-cross-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.siara-cat-cross-btn-secondary:hover {
+  border-color: #5eead4;
+  color: #5eead4;
+}
+
+@media (max-width: 991px) {
+  .siara-cat-cross-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .siara-cat-cross-cta {
+    padding: 28px 20px;
+  }
+}
+
+.siara-cat-inquiry-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@keyframes siaraCardArrival {
+  0% {
+    border-color: #0b8a7b;
+    box-shadow: 0 0 0 0 rgba(11, 138, 123, 0.32), 0 18px 40px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+  }
+  45% {
+    border-color: #0b8a7b;
+    box-shadow: 0 0 0 6px rgba(11, 138, 123, 0.14), 0 22px 44px rgba(15, 23, 42, 0.1);
+    transform: translateY(-3px);
+  }
+  100% {
+    border-color: rgba(11, 138, 123, 0.35);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+    transform: translateY(0);
+  }
+}
+
+.siara-cat-detail-card.is-just-selected {
+  animation: siaraCardArrival 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siara-cat-detail-card.is-just-selected {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   PORTFOLIO PAGE — FILTERABLE SHOWCASE
+   ========================================================================== */
+.siara-port-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.siara-port-subtitle {
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #52606d;
+}
+
+.siara-port-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.siara-port-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.siara-port-filter-btn:hover {
+  color: #20282d;
+  background: #f1f5f9;
+}
+
+.siara-port-filter-btn.is-active {
+  background: #20282d;
+  color: #ffffff;
+}
+
+.siara-port-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.siara-port-filter-btn.is-active .siara-port-filter-count {
+  background: rgba(94, 234, 212, 0.18);
+  color: #5eead4;
+}
+
+.siara-port-inquire-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b8a7b !important;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-port-inquire-link:hover {
+  color: #20282d !important;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .siara-port-filter-bar {
+    border-radius: 16px;
+    width: 100%;
+  }
+  .siara-port-filter-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   CONTACT PAGE — SECTION 1 (GLOBAL DELIVERY MAP CARD)
+   ========================================================================== */
+.siara-contact-map-section {
+  background: #f8fafc;
+}
+
+.siara-contact-map-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 58px 28px;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  background: radial-gradient(
+      circle at top right,
+      rgba(11, 138, 123, 0.24),
+      transparent 52%
+    ),
+    #20282d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
+}
+
+.siara-contact-map-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 300px;
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+}
+
+.siara-contact-map-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.siara-contact-map-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  color: #5eead4;
+  font-size: 20px;
+}
+
+.siara-contact-map-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.siara-contact-map-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 767px) {
+  .siara-contact-map-card {
+    padding: 42px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
+   CONTACT PAGE — SECTION 2 (BRANCH CARDS & QUOTE FORM)
+   ========================================================================== */
+.siara-contact-page-section {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-contact-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.siara-contact-branch-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-contact-branch-card:hover {
+  border-color: rgba(11, 138, 123, 0.35);
+  transform: translateY(-2px);
+}
+
+.siara-contact-branch-thumb {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #141a1e;
+}
+
+.siara-contact-branch-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.siara-contact-branch-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(32, 40, 45, 0.85);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.siara-contact-branch-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 10px;
+}
+
+.siara-contact-branch-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.siara-contact-branch-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #52606d;
+}
+
+.siara-contact-branch-meta li i,
+.siara-contact-branch-meta li .siara-icon {
+  color: #0b8a7b;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.siara-contact-branch-meta a {
+  color: #20282d;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-contact-branch-meta a:hover {
+  color: #0b8a7b;
+}
+
+.siara-contact-hours-bar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.siara-contact-hours-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.siara-contact-hours-item i,
+.siara-contact-hours-item .siara-icon {
+  color: #0b8a7b;
+}
+
+.siara-contact-form-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #20282d;
+}
+
+.siara-contact-form-sub {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #52606d;
+}
+
+@media (max-width: 575px) {
+  .siara-contact-branch-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.siara-contact-form-card-accent {
+  border-top: 3px solid #0b8a7b;
+}
+
+.siara-contact-next-card {
+  background: #20282d;
+  border-radius: 18px;
+  padding: 22px 24px;
+  color: #ffffff;
+}
+
+.siara-contact-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.siara-contact-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.siara-contact-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(94, 234, 212, 0.14);
+  color: #5eead4;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.siara-contact-step strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.siara-contact-step p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.siara-contact-page-footer {
+  margin-top: 24px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.siara-contact-form-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.siara-contact-form-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #20282d;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-contact-form-footer-link i,
+.siara-contact-form-footer-link .siara-icon {
+  color: #0b8a7b;
+}
+
+.siara-contact-form-footer-link:hover {
+  color: #0b8a7b;
+}
+
+.siara-contact-form-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.siara-contact-form-footer-note i,
+.siara-contact-form-footer-note .siara-icon {
+  color: #0b8a7b;
+}
+
+/* ==========================================================================
+   404 ERROR PAGE
+   ========================================================================== */
+.siara-error-section {
+  background: #f8fafc;
+}
+
+.siara-error-card {
+  max-width: 820px;
+  margin: 0 auto;
+  border-radius: 24px;
+  padding: 54px 36px;
+  text-align: center;
+  color: #ffffff;
+  background: radial-gradient(
+      circle at top right,
+      rgba(11, 138, 123, 0.24),
+      transparent 55%
+    ),
+    #20282d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.14);
+}
+
+.siara-error-code {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(4.5rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 10px 0 12px;
+}
+
+.siara-error-code span {
+  color: #5eead4;
+}
+
+.siara-error-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.siara-error-desc {
+  max-width: 540px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.siara-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.siara-error-divisions {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 26px;
+}
+
+.siara-error-div-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.siara-error-div-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.siara-error-div-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.siara-error-div-pill:hover {
+  border-color: rgba(94, 234, 212, 0.5);
+  background: rgba(94, 234, 212, 0.12);
+  color: #ffffff;
+}
+
+.siara-error-div-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5eead4;
+  background: rgba(11, 138, 123, 0.24);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .siara-error-card {
+    padding: 36px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
+   GLOBAL HORIZONTAL OVERFLOW GUARD (Preserves position: sticky)
+   ========================================================================== */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   BLOG PAGE
+   ========================================================================== */
+.siara-blog-section {
+  background: #f8fafc;
+}
+
+.siara-blog-featured {
+  background: radial-gradient(
+      circle at top right,
+      rgba(11, 138, 123, 0.24),
+      transparent 55%
+    ),
+    #20282d;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+}
+
+.siara-blog-featured-thumb {
+  position: relative;
+  height: 100%;
+  min-height: 300px;
+  background: #141a1e;
+}
+
+.siara-blog-featured-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.siara-blog-featured-pill {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5eead4;
+  background: rgba(20, 26, 30, 0.88);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.siara-blog-featured-body {
+  padding: 38px 36px;
+  color: #ffffff;
+}
+
+.siara-blog-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.siara-blog-featured-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.siara-blog-featured-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+}
+
+.siara-blog-dark-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5eead4;
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.siara-blog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.siara-blog-search {
+  min-width: 260px;
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.siara-blog-card-meta {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.siara-blog-title-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.siara-portfolio-card:hover .siara-blog-title-btn {
+  color: #0b8a7b;
+}
+
+.siara-blog-empty {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 54px 24px;
+}
+
+.siara-blog-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 28, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.siara-blog-modal {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.32);
+}
+
+.siara-blog-modal::-webkit-scrollbar {
+  display: none;
+}
+
+.siara-blog-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 26, 30, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-blog-modal-close:hover {
+  background: #0b8a7b;
+  transform: scale(1.06);
+}
+
+.siara-blog-modal-thumb {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: #141a1e;
+  overflow: hidden;
+}
+
+.siara-blog-modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.siara-blog-modal-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 28, 0.28) 0%,
+    rgba(15, 23, 28, 0.05) 45%,
+    rgba(15, 23, 28, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.siara-blog-modal-cat-pill {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  z-index: 3;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5eead4;
+  background: rgba(20, 26, 30, 0.85);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.siara-blog-modal-body {
+  padding: 28px 32px 32px;
+}
+
+.siara-blog-modal-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #20282d;
+  margin-bottom: 6px;
+}
+
+.siara-blog-modal-prose p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #334155;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 767px) {
+  .siara-blog-featured-body {
+    padding: 26px 20px;
+  }
+  .siara-blog-search {
+    max-width: 100%;
+    width: 100%;
+  }
+  .siara-blog-modal-body {
+    padding: 22px 20px 26px;
+  }
+}
+
+/* ==========================================================================
+   LOGIN PAGE (FRONTEND AUTH PREVIEW)
+   ========================================================================== */
+.siara-auth-shell {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 28px 0 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.siara-auth-topbar {
+  max-width: 1020px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.siara-auth-brand {
+  text-decoration: none;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #20282d;
+}
+
+.siara-auth-brand-bold {
+  font-weight: 800;
+}
+
+.siara-auth-brand-light {
+  font-weight: 400;
+  color: #0b8a7b;
+}
+
+.siara-auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.siara-auth-back-link:hover {
+  color: #0b8a7b;
+}
+
+.siara-auth-card {
+  max-width: 1020px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.08);
+}
+
+.siara-auth-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 40px 34px;
+  color: #ffffff;
+  background: radial-gradient(
+      circle at top right,
+      rgba(11, 138, 123, 0.28),
+      transparent 55%
+    ),
+    #20282d;
+}
+
+.siara-auth-aside-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.siara-auth-aside-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin-bottom: 22px;
+}
+
+.siara-auth-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.siara-auth-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #e2e8f0;
+}
+
+.siara-auth-feature-list li .siara-icon {
+  color: #5eead4;
+}
+
+.siara-auth-demo-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.siara-auth-demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5eead4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.siara-auth-fill-btn {
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  background: rgba(94, 234, 212, 0.14);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.siara-auth-fill-btn:hover {
+  background: #0b8a7b;
+}
+
+.siara-auth-demo-creds {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.siara-auth-form-pane {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.siara-auth-form-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #20282d;
+}
+
+.siara-auth-form-sub {
+  font-size: 14.5px;
+  color: #52606d;
+}
+
+.siara-auth-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.siara-auth-pass-input {
+  padding-right: 68px;
+}
+
+.siara-auth-pass-toggle {
+  position: absolute;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #0b8a7b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.siara-auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.siara-auth-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.siara-auth-remember input {
+  accent-color: #0b8a7b;
+  width: 15px;
+  height: 15px;
+}
+
+.siara-auth-forgot-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b8a7b;
+  cursor: pointer;
+}
+
+.siara-auth-forgot-btn:hover {
+  text-decoration: underline;
+}
+
+.siara-auth-info-note {
+  display: flex;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #0f5132;
+  background: #eff6f5;
+  border: 1px solid rgba(11, 138, 123, 0.25);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.siara-auth-info-note .siara-icon {
+  color: #0b8a7b;
+  margin-top: 2px;
+}
+
+.siara-auth-footer-note {
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+@media (max-width: 767px) {
+  .siara-auth-aside,
+  .siara-auth-form-pane {
+    padding: 28px 22px;
+  }
+}
+
+/* ==========================================================================
+   ADMIN PANEL PAGE (FRONTEND PREVIEW)
+   ========================================================================== */
+.siara-admin-gate-card {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 44px 32px;
+  border-radius: 22px;
+  text-align: center;
+  color: #ffffff;
+  background: radial-gradient(
+      circle at top right,
+      rgba(11, 138, 123, 0.24),
+      transparent 55%
+    ),
+    #20282d;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.16);
+}
+
+.siara-admin-gate-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 12px 0;
+}
+
+.siara-admin-gate-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+.siara-admin-layout {
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  background: #f8fafc;
+}
+
+.siara-admin-sidebar {
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #20282d;
+  color: #ffffff;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siara-admin-sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.siara-admin-brand {
+  text-decoration: none;
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.siara-admin-brand-bold {
+  font-weight: 800;
+}
+
+.siara-admin-brand-light {
+  font-weight: 400;
+  color: #5eead4;
+}
+
+.siara-admin-preview-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5eead4;
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.siara-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.siara-admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 14px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.siara-admin-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.siara-admin-nav-btn.is-active {
+  background: rgba(11, 138, 123, 0.24);
+  border-color: rgba(94, 234, 212, 0.35);
+  color: #ffffff;
+}
+
+.siara-admin-nav-btn.is-active .siara-icon {
+  color: #5eead4;
+}
+
+.siara-admin-sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.siara-admin-user-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.siara-admin-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #0b8a7b;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.siara-admin-user-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-admin-user-meta strong {
+  font-size: 12.5px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.siara-admin-user-meta span {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.siara-admin-footer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.siara-admin-site-link,
+.siara-admin-logout-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.siara-admin-site-link {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.siara-admin-logout-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #cbd5e1;
+}
+
+.siara-admin-logout-btn:hover {
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+.siara-admin-main {
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px 36px 54px;
+  min-width: 0;
+}
+
+.siara-admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.siara-admin-page-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  color: #20282d;
+}
+
+.siara-admin-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #20282d;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 15px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.siara-admin-ghost-btn:hover {
+  border-color: #0b8a7b;
+  color: #0b8a7b;
+}
+
+.siara-admin-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+}
+
+.siara-admin-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.siara-admin-kpi-val {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #20282d;
+  line-height: 1.15;
+}
+
+.siara-admin-kpi-sub {
+  font-size: 12.5px;
+  color: #0b8a7b;
+  font-weight: 500;
+}
+
+.siara-admin-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+}
+
+.siara-admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.siara-admin-panel-head h3 {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #20282d;
+  margin: 0;
+}
+
+.siara-admin-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b8a7b;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.siara-admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.siara-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+.siara-admin-table th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-admin-table td {
+  padding: 13px 12px;
+  font-size: 13.5px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.siara-admin-table tr.is-selected-row td {
+  background: #eff6f5;
+}
+
+.siara-admin-cell-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.siara-admin-status {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.siara-admin-status.is-new {
+  background: rgba(11, 138, 123, 0.12);
+  color: #0b8a7b;
+}
+
+.siara-admin-status.is-in-review {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.siara-admin-status.is-replied {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.siara-admin-div-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.siara-admin-div-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  text-decoration: none;
+  color: #20282d;
+  transition: border-color 0.18s ease;
+}
+
+.siara-admin-div-row:hover {
+  border-color: #0b8a7b;
+  color: #0b8a7b;
+}
+
+.siara-admin-div-row strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.siara-admin-div-row span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.siara-admin-draft-form {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.siara-admin-pill-toggle {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.siara-admin-pill-toggle.is-on {
+  background: #20282d;
+  border-color: #20282d;
+  color: #5eead4;
+}
+
+.siara-admin-del-btn {
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.06);
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .siara-admin-layout {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    grid-template-columns: 1fr;
+  }
+  .siara-admin-sidebar {
+    height: auto;
+    overflow-y: visible;
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .siara-admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .siara-admin-nav-btn {
+    width: auto;
+    padding: 8px 12px;
+  }
+  .siara-admin-main {
+    height: auto;
+    overflow-y: visible;
+    padding: 22px 16px 40px;
+  }
+}
+
+.siara-admin-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.siara-admin-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #20282d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.siara-admin-upload-btn:hover {
+  background: #0b8a7b;
+}
+
+.siara-admin-upload-row .siara-contact-input {
+  flex: 1 1 220px;
+}
+
+.siara-admin-img-preview {
+  position: relative;
+  width: 68px;
+  height: 46px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.siara-admin-img-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.siara-admin-img-preview button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 28, 0.8);
+  color: #ffffff;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.siara-admin-row-thumb {
+  width: 52px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.siara-admin-char-count,
+.siara-admin-size-hint {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.siara-admin-img-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #92400e;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.siara-admin-img-warning .siara-icon {
+  color: #d97706;
+  margin-top: 2px;
+}
+
+.siara-admin-edit-btn {
+  border: 1px solid rgba(11, 138, 123, 0.3);
+  background: rgba(11, 138, 123, 0.08);
+  color: #0b8a7b;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.siara-admin-edit-btn:hover {
+  background: #0b8a7b;
+  color: #ffffff;
+}
+
+/* Tiptap Rich Text Editor */
+.siara-tiptap-wrap {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.siara-tiptap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-tiptap-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.siara-tiptap-sep {
+  width: 1px;
+  height: 22px;
+  background: #cbd5e1;
+  margin: 0 2px;
+}
+
+.siara-tiptap-select {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #20282d;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.siara-tiptap-select:focus {
+  border-color: #0b8a7b;
+}
+
+.siara-tiptap-editor .ProseMirror h1,
+.siara-blog-modal-prose h1 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #20282d;
+  margin: 18px 0 10px;
+}
+
+.siara-tiptap-editor .ProseMirror h4,
+.siara-blog-modal-prose h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #20282d;
+  margin: 12px 0 6px;
+}
+
+.siara-tiptap-editor .ProseMirror mark,
+.siara-blog-modal-prose mark {
+  background: rgba(94, 234, 212, 0.45);
+  color: #20282d;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.siara-tiptap-editor .ProseMirror a,
+.siara-blog-modal-prose a {
+  color: #0b8a7b;
+  text-decoration: underline;
+}
+
+.siara-tiptap-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.siara-tiptap-selection-pill {
+  color: #20282d;
+  background: #eff6f5;
+  border: 1px solid rgba(11, 138, 123, 0.25);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.siara-tiptap-selection-pill strong {
+  color: #0b8a7b;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-popover {
+  position: absolute;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 360px;
+  max-width: calc(100% - 20px);
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-input {
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #20282d !important;
+  font-size: 13px !important;
+  line-height: 34px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-input:focus {
+  border-color: #0b8a7b !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(11, 138, 123, 0.12) !important;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-apply {
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: #20282d;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-apply:hover {
+  background: #0b8a7b;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-remove,
+.siara-tiptap-wrap .siara-tiptap-link-cancel {
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-cancel:hover {
+  background: #f1f5f9;
+  color: #20282d;
+}
+
+.siara-tiptap-wrap .siara-tiptap-link-remove:hover {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #dc2626;
+}
+
+/* ==========================================================================
+   CAREERS PAGE
+   ========================================================================== */
+.siara-careers-pillars {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-career-pillar-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 26px 22px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-career-pillar-card:hover {
+  border-color: rgba(11, 138, 123, 0.4);
+  transform: translateY(-3px);
+}
+
+.siara-career-pillar-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 8px;
+}
+
+.siara-career-pillar-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #52606d;
+}
+
+.siara-careers-list-section {
+  background: #f8fafc;
+}
+
+.siara-career-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.siara-career-job-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siara-career-job-card:hover {
+  border-color: rgba(11, 138, 123, 0.35);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+}
+
+.siara-career-job-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.siara-career-job-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #20282d;
+  margin-bottom: 8px;
+}
+
+.siara-career-job-summary {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #52606d;
+  margin-bottom: 14px;
+}
+
+.siara-career-req-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.siara-career-req-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.siara-career-req-list li .siara-icon {
+  color: #0b8a7b;
+  margin-top: 3px;
+}
+
+.siara-career-job-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.siara-career-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px 30px;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28);
+}
+
+.siara-career-modal::-webkit-scrollbar {
+  display: none;
+}
+
+.siara-career-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #20282d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+  .siara-career-job-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 20px;
+  }
+  .siara-career-job-action {
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+.siara-tiptap-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.siara-tiptap-btn:hover:not(:disabled) {
+  border-color: #0b8a7b;
+  color: #0b8a7b;
+}
+
+.siara-tiptap-btn.is-active {
+  background: #20282d;
+  border-color: #20282d;
+  color: #5eead4;
+}
+
+.siara-tiptap-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.siara-tiptap-editor {
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.siara-tiptap-editor .ProseMirror {
+  min-height: 190px;
+  padding: 16px 18px;
+  outline: none;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #20282d;
+}
+
+.siara-tiptap-editor .ProseMirror h2,
+.siara-blog-modal-prose h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #20282d;
+  margin: 16px 0 8px;
+}
+
+.siara-tiptap-editor .ProseMirror h3,
+.siara-blog-modal-prose h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #20282d;
+  margin: 14px 0 6px;
+}
+
+.siara-tiptap-editor .ProseMirror ul,
+.siara-tiptap-editor .ProseMirror ol,
+.siara-blog-modal-prose ul,
+.siara-blog-modal-prose ol {
+  padding-left: 22px;
+  margin-bottom: 14px;
+}
+
+.siara-tiptap-editor .ProseMirror blockquote,
+.siara-blog-modal-prose blockquote {
+  border-left: 3px solid #0b8a7b;
+  padding: 6px 14px;
+  margin: 12px 0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.siara-tiptap-editor .ProseMirror pre,
+.siara-blog-modal-prose pre {
+  background: #20282d;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
