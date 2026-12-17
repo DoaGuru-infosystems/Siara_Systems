@@ -6,6 +6,8 @@ import {
     getPublicBlogBySlug,
     getBlogById,
     updateBlog,
+    updateBlogStatus,
+    updateBlogFeatured,
     deleteBlog
 } from "../controllers/blogController.js";
 import { verifyAdmin } from "../middleware/authMiddleware.js";
@@ -25,6 +27,8 @@ router.post("/", verifyAdmin, createBlog);
 router.get("/", verifyAdmin, getAllBlogs);
 router.get("/:id", verifyAdmin, getBlogById);
 router.put("/:id", verifyAdmin, updateBlog);
+router.patch("/:id/status", verifyAdmin, updateBlogStatus);
+router.patch("/:id/featured", verifyAdmin, updateBlogFeatured);
 router.delete("/:id", verifyAdmin, deleteBlog);
 router.post(
     "/upload-image",

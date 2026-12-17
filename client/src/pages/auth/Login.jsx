@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Icon } from "../../components/common/Icon";
 import api from "../../api/axios";
+import { clearAdminCache } from "../../lib/queryClient";
 
 export const Login = () => {
   const navigate = useNavigate();
@@ -71,6 +72,9 @@ export const Login = () => {
         setErrorMsg(data?.message || "Invalid email or password.");
         return;
       }
+
+      // A new sign-in must never see data cached for a previous admin.
+      await clearAdminCache();
 
       setStatus("success");
       setTimeout(() => {

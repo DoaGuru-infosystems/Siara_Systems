@@ -1,59 +1,10 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { Icon } from "../common/Icon";
-import api from "../../api/axios";
-import { serviceCategories } from "../../data/services";
-
-const normalizeContactInquiry = (c) => ({
-  id: c.id,
-  source: c.source || "contact_page",
-  sourceLabel: c.source === "home_page" ? "Home Page" : "Contact Page",
-  name: c.name || "",
-  email: c.email || "",
-  phone: c.phone || "",
-  division: c.division || "",
-  service: c.service || "",
-  customService: c.custom_service_requirement || "",
-  message: c.message || "",
-  status: c.status || "new",
-  createdAt: c.created_at || "",
-  date: c.created_at
-    ? new Date(c.created_at).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      })
-    : "",
-});
-
-const normalizeBlogPost = (b) => {
-  const matchedCat = serviceCategories.find(
-    (c) => c.title === b.division || c.slug === b.division
-  );
-  return {
-    id: b.id,
-    title: b.title || "",
-    slug: b.slug || "",
-    division: b.division || matchedCat?.title || "",
-    categorySlug: matchedCat?.slug || serviceCategories[0]?.slug || "",
-    categoryLabel: matchedCat?.title || b.division || "",
-    author: b.author || "SiaraSystems",
-    image: b.cover_image || "",
-    excerpt: b.short_description || "",
-    status: b.status || "draft",
-    published: b.status === "published",
-    featured: Boolean(b.is_featured),
-    createdAt: b.created_at || "",
-    updatedAt: b.updated_at || "",
-    date: b.created_at
-      ? new Date(b.created_at).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        })
-      : "",
-  };
-};
+import api, { AUTH_EXPIRED_EVENT } from "../../api/axios";
+import { clearAdminCache, queryClient } from "../../lib/queryClient";
+import { useAdminSession } from "../../hooks/admin/useAdminSession";
 
 const ADMIN_NAV = [
   { to: "/admin", end: true, label: "Overview", icon: "chart-mixed" },
@@ -67,86 +18,27 @@ const ADMIN_NAV = [
   },
 ];
 
-export const AdminLayout = () => {
+const AdminShell = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const [authUser, setAuthUser] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  // The only request AdminLayout makes: verify the cookie (cached for 5 min).
+  // Page data (blogs, inquiries, dashboard...) is loaded by each page itself.
+  const [sessionExpired, setSessionExpired] = useState(false);
+  const { data: authUser = null, isLoading: authLoading } = useAdminSession({
+    enabled: !sessionExpired,
+  });
 
+  // An admin API answered 401 -> the cookie expired. Drop every cached admin
+  // response and show the sign-in gate.
   useEffect(() => {
-    let active = true;
-    const verifySession = async () => {
-      try {
-        const { data } = await api.get("/auth/me");
-        if (active && data?.success && data.admin) {
-          setAuthUser(data.admin);
-        } else if (active) {
-          setAuthUser(null);
-        }
-      } catch {
-        if (active) setAuthUser(null);
-      } finally {
-        if (active) setAuthLoading(false);
-      }
+    const handleExpired = () => {
+      setSessionExpired(true);
+      clearAdminCache();
     };
-    verifySession();
-    return () => {
-      active = false;
-    };
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleExpired);
   }, []);
-
-  const [posts, setPosts] = useState([]);
-  const [blogsLoading, setBlogsLoading] = useState(false);
-  const [blogsError, setBlogsError] = useState("");
-  const [inquiries, setInquiries] = useState([]);
-  const [inquiriesLoading, setInquiriesLoading] = useState(false);
-  const [inquiriesError, setInquiriesError] = useState("");
-
-  const refreshBlogs = useCallback(async () => {
-    setBlogsLoading(true);
-    setBlogsError("");
-    try {
-      const { data } = await api.get("/blogs");
-      if (data?.success && Array.isArray(data.blogs)) {
-        setPosts(data.blogs.map(normalizeBlogPost));
-      } else {
-        setPosts([]);
-      }
-    } catch (err) {
-      setBlogsError(
-        err.response?.data?.message || "Failed to load blogs from server."
-      );
-    } finally {
-      setBlogsLoading(false);
-    }
-  }, []);
-
-  const refreshInquiries = useCallback(async () => {
-    setInquiriesLoading(true);
-    setInquiriesError("");
-    try {
-      const { data } = await api.get("/contacts");
-      if (data?.success && Array.isArray(data.contacts)) {
-        setInquiries(data.contacts.map(normalizeContactInquiry));
-      } else {
-        setInquiries([]);
-      }
-    } catch (err) {
-      setInquiriesError(
-        err.response?.data?.message || "Failed to load inquiries from server."
-      );
-    } finally {
-      setInquiriesLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (authUser) {
-      refreshBlogs();
-      refreshInquiries();
-    }
-  }, [authUser, refreshBlogs, refreshInquiries]);
 
   const activeNav =
     ADMIN_NAV.find((item) =>
@@ -157,15 +49,16 @@ export const AdminLayout = () => {
     document.title = `${activeNav.label} — Admin | Siarasystems`;
   }, [activeNav.label]);
 
-  const handleSignOut = async () => {
+  const handleSignOut = useCallback(async () => {
     try {
       await api.post("/auth/logout");
     } catch {
       // Ignore network errors on logout
     }
-    setAuthUser(null);
-    navigate("/login");
-  };
+    // Never leave admin data in memory after sign-out.
+    await clearAdminCache();
+    navigate("/login", { replace: true });
+  }, [navigate]);
 
   if (authLoading) {
     return (
@@ -186,7 +79,7 @@ export const AdminLayout = () => {
     );
   }
 
-  if (!authUser) {
+  if (sessionExpired || !authUser) {
     return (
       <main className="siara-auth-shell">
         <div className="container">
@@ -306,23 +199,16 @@ export const AdminLayout = () => {
           </div>
         </header>
 
-        <Outlet
-          context={{
-            posts,
-            setPosts,
-            blogsLoading,
-            blogsError,
-            refreshBlogs,
-            inquiries,
-            setInquiries,
-            inquiriesLoading,
-            inquiriesError,
-            refreshInquiries,
-          }}
-        />
+        <Outlet />
       </main>
     </div>
   );
 };
+
+export const AdminLayout = () => (
+  <QueryClientProvider client={queryClient}>
+    <AdminShell />
+  </QueryClientProvider>
+);
 
 export default AdminLayout;

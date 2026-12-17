@@ -1,13 +1,45 @@
 import React from "react";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Icon } from "../../components/common/Icon";
-import { serviceCategories, totalServiceCount } from "../../data/services";
 import { portfolioItems } from "../../data/portfolio";
+import { useDashboardSummary } from "../../hooks/admin/useDashboard";
+import { resolveDivisionSlug } from "../../lib/adminNormalizers";
 
 export const AdminOverview = () => {
-  const { posts, inquiries } = useOutletContext();
   const prefersReducedMotion = useReducedMotion();
+  // One request: all KPI numbers, 4 recent inquiries and division counts.
+  const { data: summary, isLoading, isError, error, refetch, isFetching } =
+    useDashboardSummary();
+
+  if (isLoading) {
+    return (
+      <div className="siara-admin-panel text-center py-5 text-muted" role="status">
+        Loading dashboard...
+      </div>
+    );
+  }
+
+  if (isError || !summary) {
+    return (
+      <div className="siara-admin-panel">
+        <div className="siara-contact-error mb-15" role="alert">
+          <Icon name="circle-exclamation" className="me-2" />
+          {error?.response?.data?.message || "Failed to load dashboard summary."}
+        </div>
+        <button
+          type="button"
+          className="siara-dir-tab"
+          onClick={() => refetch()}
+          disabled={isFetching}
+        >
+          {isFetching ? "Retrying..." : "Try again"}
+        </button>
+      </div>
+    );
+  }
+
+  const { divisions, blogs, inquiries } = summary;
 
   return (
     <motion.div
@@ -20,25 +52,26 @@ export const AdminOverview = () => {
           <div className="siara-admin-kpi-card">
             <span className="siara-admin-kpi-label">Service Divisions</span>
             <strong className="siara-admin-kpi-val">
-              {serviceCategories.length}
+              {divisions.total}
             </strong>
             <span className="siara-admin-kpi-sub">
-              {totalServiceCount} total offerings
+              {divisions.totalServices} total offerings
             </span>
           </div>
         </div>
         <div className="col-xl-3 col-sm-6">
           <div className="siara-admin-kpi-card">
             <span className="siara-admin-kpi-label">Blog Articles</span>
-            <strong className="siara-admin-kpi-val">{posts.length}</strong>
+            <strong className="siara-admin-kpi-val">{blogs.total}</strong>
             <span className="siara-admin-kpi-sub">
-              {posts.filter((p) => p.published !== false).length} published
+              {blogs.published} published
             </span>
           </div>
         </div>
         <div className="col-xl-3 col-sm-6">
           <div className="siara-admin-kpi-card">
             <span className="siara-admin-kpi-label">Case Studies</span>
+            {/* No case-study API yet: count comes from the static portfolio data. */}
             <strong className="siara-admin-kpi-val">
               {portfolioItems.length}
             </strong>
@@ -49,10 +82,10 @@ export const AdminOverview = () => {
           <div className="siara-admin-kpi-card">
             <span className="siara-admin-kpi-label">Open Inquiries</span>
             <strong className="siara-admin-kpi-val">
-              {inquiries.filter((i) => i.status === "new").length}
+              {inquiries.open}
             </strong>
             <span className="siara-admin-kpi-sub">
-              {inquiries.length} total inquiries
+              {inquiries.total} total inquiries
             </span>
           </div>
         </div>
@@ -77,14 +110,14 @@ export const AdminOverview = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {inquiries.length === 0 ? (
+                  {inquiries.recent.length === 0 ? (
                     <tr>
                       <td colSpan="3" className="text-center py-4 text-muted">
                         No contact inquiries yet.
                       </td>
                     </tr>
                   ) : (
-                    inquiries.slice(0, 6).map((item) => (
+                    inquiries.recent.map((item) => (
                       <tr key={item.id}>
                         <td>
                           <strong>{item.name}</strong>
@@ -124,15 +157,15 @@ export const AdminOverview = () => {
               </Link>
             </div>
             <div className="siara-admin-div-list">
-              {serviceCategories.map((cat) => (
+              {divisions.items.map((division) => (
                 <Link
-                  key={cat.slug}
-                  to={`/services/${cat.slug}`}
+                  key={division.slug}
+                  to={`/services/${resolveDivisionSlug(division)}`}
                   className="siara-admin-div-row"
                 >
                   <div>
-                    <strong>{cat.title}</strong>
-                    <span>{cat.services.length} services</span>
+                    <strong>{division.name}</strong>
+                    <span>{division.serviceCount} services</span>
                   </div>
                   <Icon name="arrow-up-right" />
                 </Link>
