@@ -1,11 +1,25 @@
-import React, { useState, useMemo, useRef } from "react";
+import React, { memo, useCallback, useEffect, useState } from "react";
 import { useDebounce } from "@uidotdev/usehooks";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Icon } from "../../components/common/Icon";
 import api from "../../api/axios";
 import { serviceCategories } from "../../data/services";
 import { RichTextEditor } from "../../components/admin/RichTextEditor";
+import { AdminPagination } from "../../components/admin/AdminPagination";
+import {
+  useBlogsList,
+  useDeleteBlog,
+  useFetchBlogForEdit,
+  useSaveBlog,
+  useUpdateBlogFeatured,
+  useUpdateBlogStatus,
+} from "../../hooks/admin/useBlogs";
+
+const PAGE_SIZE = 5;
+const EMPTY_LIST = [];
+const EMPTY_PAGINATION = { page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1 };
+const EMPTY_COUNTS = { all: 0, published: 0, draft: 0 };
 
 const STANDARD_IMG_W = 1200;
 const STANDARD_IMG_H = 750;
@@ -33,8 +47,88 @@ const EMPTY_POST_FORM = {
   imageAlt: "",
 };
 
+// Rows only re-render when their own post / busy state changes.
+const BlogRow = memo(
+  ({
+    post,
+    isBusy,
+    isLoadingEdit,
+    onTogglePublished,
+    onToggleFeatured,
+    onEdit,
+    onDelete,
+  }) => (
+    <tr>
+      <td>
+        <div className="d-flex align-items-center gap-3">
+          {post.image && (
+            <img
+              src={post.image}
+              alt={post.title}
+              className="siara-admin-row-thumb"
+            />
+          )}
+          <div>
+            <strong>{post.title}</strong>
+            <div className="siara-admin-cell-sub">{post.date}</div>
+          </div>
+        </div>
+      </td>
+      <td>{post.categoryLabel}</td>
+      <td>
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={() => onTogglePublished(post)}
+          className={`siara-admin-status border-0 ${
+            post.published !== false ? "is-new" : "is-in-review"
+          }`}
+          style={{ cursor: "pointer" }}
+          title="Click to toggle Published / Draft"
+        >
+          {post.published !== false ? "Published" : "Draft"}
+        </button>
+      </td>
+      <td>
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={() => onToggleFeatured(post)}
+          className={`siara-admin-pill-toggle ${post.featured ? "is-on" : ""}`}
+        >
+          {post.featured ? "Featured" : "Standard"}
+        </button>
+      </td>
+      <td>
+        <div className="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            disabled={isLoadingEdit}
+            onClick={() => onEdit(post)}
+            className="siara-admin-edit-btn"
+          >
+            {isLoadingEdit ? "Loading..." : "Edit"}
+          </button>
+          <Link to={`/blog/${post.slug}`} className="siara-admin-link-btn">
+            Open ↗
+          </Link>
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={() => onDelete(post.id)}
+            className="siara-admin-del-btn"
+            aria-label={`Remove ${post.title}`}
+          >
+            Remove
+          </button>
+        </div>
+      </td>
+    </tr>
+  )
+);
+BlogRow.displayName = "BlogRow";
+
 export const AdminBlog = () => {
-  const { posts, blogsLoading, blogsError, refreshBlogs } = useOutletContext();
   const prefersReducedMotion = useReducedMotion();
 
   const [blogSearch, setBlogSearch] = useState("");
@@ -50,13 +144,6 @@ export const AdminBlog = () => {
   const [busyRowId, setBusyRowId] = useState(null);
   const [formError, setFormError] = useState("");
 
-  const { publishedCount, draftCount } = useMemo(() => {
-    const published = posts.filter((p) => p.published !== false).length;
-    return {
-      publishedCount: published,
-      draftCount: posts.length - published,
-    };
-  }, [posts]);
 
   // const timer = useRef(null);
 
@@ -76,22 +163,44 @@ export const AdminBlog = () => {
   // }
 
 
-  // Debounce search value by 500ms
+  // Typing is instant; the request fires 500ms after the last keystroke.
   const debouncedSearch = useDebounce(blogSearch, 500);
+  const [page, setPage] = useState(1);
 
+  const {
+    data,
+    isLoading: blogsLoading,
+    isError,
+    error,
+    isFetching,
+    isPlaceholderData,
+    refetch,
+  } = useBlogsList({ page, limit: PAGE_SIZE, search: debouncedSearch.trim() });
 
-  const filteredPosts = useMemo(() => {
-    // const q = blogSearch.trim().toLowerCase();
-    const q = debouncedSearch.trim().toLowerCase()
-    if (!q) return posts;
-    return posts.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.categoryLabel.toLowerCase().includes(q)
-    );
-  }, [posts, debouncedSearch]);
+  const posts = data?.posts ?? EMPTY_LIST;
+  const pagination = data?.pagination ?? EMPTY_PAGINATION;
+  const counts = data?.counts ?? EMPTY_COUNTS;
+  const blogsError = isError
+    ? error?.response?.data?.message || "Failed to load blogs from server."
+    : "";
 
-  const checkImageDimensions = (src, fileSizeKB = null) => {
+  // After deleting the last row of a page, step back instead of showing an empty page.
+  useEffect(() => {
+    if (data && page > pagination.totalPages) setPage(pagination.totalPages);
+  }, [data, page, pagination.totalPages]);
+
+  const handleSearchChange = useCallback((value) => {
+    setBlogSearch(value);
+    setPage(1);
+  }, []);
+
+  const fetchBlogForEdit = useFetchBlogForEdit();
+  const { mutateAsync: saveBlogAsync } = useSaveBlog();
+  const { mutateAsync: updateStatusAsync } = useUpdateBlogStatus();
+  const { mutateAsync: updateFeaturedAsync } = useUpdateBlogFeatured();
+  const { mutateAsync: deleteBlogAsync } = useDeleteBlog();
+
+  const checkImageDimensions = useCallback((src, fileSizeKB = null) => {
     if (!src) {
       setImageNotice("");
       setImageMeta(null);
@@ -124,7 +233,7 @@ export const AdminBlog = () => {
       setImageNotice("");
     };
     probe.src = src;
-  };
+  }, []);
 
   const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -190,21 +299,21 @@ export const AdminBlog = () => {
     }
   };
 
-  const resetPostForm = () => {
+  const resetPostForm = useCallback(() => {
     setNewPost(EMPTY_POST_FORM);
     setEditingPostId(null);
     setImageNotice("");
     setImageMeta(null);
     setFormError("");
     setShowNewPostForm(false);
-  };
+  }, []);
 
-  const handleEditPost = async (post) => {
+  const handleEditPost = useCallback(async (post) => {
     setLoadingEditId(post.id);
     setFormError("");
     try {
-      const { data } = await api.get(`/blogs/${post.id}`);
-      const full = data?.blog || post;
+      const detail = await fetchBlogForEdit(post.id);
+      const full = detail?.blog || post;
       const matchedCat =
         serviceCategories.find(
           (c) => c.title === full.division || c.slug === full.division
@@ -241,7 +350,7 @@ export const AdminBlog = () => {
     } finally {
       setLoadingEditId(null);
     }
-  };
+  }, [fetchBlogForEdit, checkImageDimensions]);
 
   const handleSavePost = async (e) => {
     e.preventDefault();
@@ -296,12 +405,8 @@ export const AdminBlog = () => {
 
     setSavingPost(true);
     try {
-      if (editingPostId) {
-        await api.put(`/blogs/${editingPostId}`, payload);
-      } else {
-        await api.post("/blogs", payload);
-      }
-      await refreshBlogs();
+      // Invalidates blog lists + dashboard counts, then the list refetches once.
+      await saveBlogAsync({ id: editingPostId, payload });
       resetPostForm();
     } catch (err) {
       setFormError(
@@ -312,85 +417,63 @@ export const AdminBlog = () => {
     }
   };
 
-  const buildUpdatePayloadFromFull = (full, overrides = {}) => ({
-    title: full.title,
-    division: full.division,
-    author: full.author,
-    meta_title: full.meta_title || null,
-    meta_description: full.meta_description || null,
-    meta_keywords: full.meta_keywords || null,
-    cover_image: full.cover_image || null,
-    image_alt_text: full.image_alt_text || null,
-    short_description: full.short_description,
-    content: full.content,
-    status: full.status,
-    is_featured: Boolean(full.is_featured),
-    ...overrides,
-  });
-
-  const handleToggleFeatured = async (post) => {
-    setBusyRowId(post.id);
-    setFormError("");
-    try {
-      const { data } = await api.get(`/blogs/${post.id}`);
-      const full = data?.blog;
-      if (!full) return;
-      await api.put(
-        `/blogs/${post.id}`,
-        buildUpdatePayloadFromFull(full, {
-          is_featured: !Boolean(full.is_featured),
-        })
-      );
-      await refreshBlogs();
-    } catch (err) {
-      setFormError(
-        err.response?.data?.message || "Failed to update featured status."
-      );
-    } finally {
-      setBusyRowId(null);
-    }
-  };
-
-  const handleTogglePublished = async (post) => {
-    setBusyRowId(post.id);
-    setFormError("");
-    try {
-      const { data } = await api.get(`/blogs/${post.id}`);
-      const full = data?.blog;
-      if (!full) return;
-      const nextStatus = full.status === "published" ? "draft" : "published";
-      await api.put(
-        `/blogs/${post.id}`,
-        buildUpdatePayloadFromFull(full, { status: nextStatus })
-      );
-      await refreshBlogs();
-    } catch (err) {
-      setFormError(
-        err.response?.data?.message || "Failed to update publish status."
-      );
-    } finally {
-      setBusyRowId(null);
-    }
-  };
-
-  const handleDeletePost = async (id) => {
-    setBusyRowId(id);
-    setFormError("");
-    try {
-      await api.delete(`/blogs/${id}`);
-      if (editingPostId === id) {
-        resetPostForm();
+  // One PATCH per toggle (was GET + PUT + full list refetch).
+  const handleToggleFeatured = useCallback(
+    async (post) => {
+      setBusyRowId(post.id);
+      setFormError("");
+      try {
+        await updateFeaturedAsync({ id: post.id, isFeatured: !post.featured });
+      } catch (err) {
+        setFormError(
+          err.response?.data?.message || "Failed to update featured status."
+        );
+      } finally {
+        setBusyRowId(null);
       }
-      await refreshBlogs();
-    } catch (err) {
-      setFormError(
-        err.response?.data?.message || "Failed to delete blog post."
-      );
-    } finally {
-      setBusyRowId(null);
-    }
-  };
+    },
+    [updateFeaturedAsync]
+  );
 
+  const handleTogglePublished = useCallback(
+    async (post) => {
+      setBusyRowId(post.id);
+      setFormError("");
+      try {
+        await updateStatusAsync({
+          id: post.id,
+          status: post.published ? "draft" : "published",
+        });
+      } catch (err) {
+        setFormError(
+          err.response?.data?.message || "Failed to update publish status."
+        );
+      } finally {
+        setBusyRowId(null);
+      }
+    },
+    [updateStatusAsync]
+  );
+
+  const handleDeletePost = useCallback(
+    async (id) => {
+      setBusyRowId(id);
+      setFormError("");
+      try {
+        await deleteBlogAsync(id);
+        if (editingPostId === id) {
+          resetPostForm();
+        }
+      } catch (err) {
+        setFormError(
+          err.response?.data?.message || "Failed to delete blog post."
+        );
+      } finally {
+        setBusyRowId(null);
+      }
+    },
+    [deleteBlogAsync, editingPostId, resetPostForm]
+  );
 
   return (
     <motion.div
@@ -406,16 +489,14 @@ export const AdminBlog = () => {
               <input
                 type="text"
                 value={blogSearch}
-                onChange={(e) => setBlogSearch(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Filter blog posts..."
                 aria-label="Filter blog posts"
               />
               {blogSearch && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setBlogSearch("")
-                  }}
+                  onClick={() => handleSearchChange("")}
                   className="siara-dir-search-clear"
                   aria-label="Clear filter"
                 >
@@ -426,17 +507,17 @@ export const AdminBlog = () => {
 
             <div className="d-flex flex-wrap align-items-center gap-2">
               <span className="siara-admin-status is-new">
-                Total: {posts.length}
+                Total: {counts.all}
               </span>
               <span className="siara-admin-status is-new">
-                Published: {publishedCount}
+                Published: {counts.published}
               </span>
               <span className="siara-admin-status is-in-review">
-                Draft: {draftCount}
+                Draft: {counts.draft}
               </span>
               {blogSearch.trim() && (
                 <span className="siara-admin-cell-sub">
-                  Showing {filteredPosts.length} of {posts.length}
+                  Showing {pagination.total} of {counts.all}
                 </span>
               )}
             </div>
@@ -473,6 +554,16 @@ export const AdminBlog = () => {
           <div className="siara-contact-error mb-15" role="alert">
             <Icon name="circle-exclamation" className="me-2" />
             {formError || blogsError}
+            {isError && !formError && (
+              <button
+                type="button"
+                className="siara-admin-link-btn ms-2"
+                onClick={() => refetch()}
+                disabled={isFetching}
+              >
+                {isFetching ? "Retrying..." : "Try again"}
+              </button>
+            )}
           </div>
         )}
 
@@ -803,7 +894,12 @@ export const AdminBlog = () => {
           </form>
         )}
 
-        <div className="siara-admin-table-wrap">
+        <div
+          className={`siara-admin-table-wrap ${
+            isPlaceholderData ? "is-refreshing" : ""
+          }`}
+          aria-busy={isFetching}
+        >
           <table className="siara-admin-table">
             <thead>
               <tr>
@@ -821,88 +917,35 @@ export const AdminBlog = () => {
                     Loading blog posts...
                   </td>
                 </tr>
-              ) : filteredPosts.length === 0 ? (
+              ) : posts.length === 0 ? (
                 <tr>
                   <td colSpan="5" className="text-center py-4 text-muted">
                     No blog posts found.
                   </td>
                 </tr>
               ) : (
-                filteredPosts.map((post) => (
-                  <tr key={post.id}>
-                    <td>
-                      <div className="d-flex align-items-center gap-3">
-                        {post.image && (
-                          <img
-                            src={post.image}
-                            alt={post.title}
-                            className="siara-admin-row-thumb"
-                          />
-                        )}
-                        <div>
-                          <strong>{post.title}</strong>
-                          <div className="siara-admin-cell-sub">{post.date}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td>{post.categoryLabel}</td>
-                    <td>
-                      <button
-                        type="button"
-                        disabled={busyRowId === post.id}
-                        onClick={() => handleTogglePublished(post)}
-                        className={`siara-admin-status border-0 ${post.published !== false ? "is-new" : "is-in-review"
-                          }`}
-                        style={{ cursor: "pointer" }}
-                        title="Click to toggle Published / Draft"
-                      >
-                        {post.published !== false ? "Published" : "Draft"}
-                      </button>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        disabled={busyRowId === post.id}
-                        onClick={() => handleToggleFeatured(post)}
-                        className={`siara-admin-pill-toggle ${post.featured ? "is-on" : ""
-                          }`}
-                      >
-                        {post.featured ? "Featured" : "Standard"}
-                      </button>
-                    </td>
-                    <td>
-                      <div className="d-flex align-items-center gap-2">
-                        <button
-                          type="button"
-                          disabled={loadingEditId === post.id}
-                          onClick={() => handleEditPost(post)}
-                          className="siara-admin-edit-btn"
-                        >
-                          {loadingEditId === post.id ? "Loading..." : "Edit"}
-                        </button>
-                        <Link
-                          to={`/blog/${post.slug}`}
-                          className="siara-admin-link-btn"
-                        >
-                          Open ↗
-                        </Link>
-                        <button
-                          type="button"
-                          disabled={busyRowId === post.id}
-                          onClick={() => handleDeletePost(post.id)}
-                          className="siara-admin-del-btn"
-                          aria-label={`Remove ${post.title}`}
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                posts.map((post) => (
+                  <BlogRow
+                    key={post.id}
+                    post={post}
+                    isBusy={busyRowId === post.id}
+                    isLoadingEdit={loadingEditId === post.id}
+                    onTogglePublished={handleTogglePublished}
+                    onToggleFeatured={handleToggleFeatured}
+                    onEdit={handleEditPost}
+                    onDelete={handleDeletePost}
+                  />
                 ))
               )}
             </tbody>
           </table>
         </div>
+
+        <AdminPagination
+          pagination={pagination}
+          onPageChange={setPage}
+          disabled={isFetching}
+        />
       </div>
     </motion.div>
   );

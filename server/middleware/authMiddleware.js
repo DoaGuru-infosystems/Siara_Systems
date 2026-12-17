@@ -1,6 +1,9 @@
 import jwt from "jsonwebtoken";
 
 export const verifyAdmin = (req, res, next) => {
+    // Admin responses must never be stored by browsers or proxies.
+    res.set("Cache-Control", "private, no-store");
+
     try {
         const token = req.cookies.adminToken;
 

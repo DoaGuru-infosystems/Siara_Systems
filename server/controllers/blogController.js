@@ -4,6 +4,12 @@ import sharp from "sharp";
 import fs from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import {
+    parsePagination,
+    buildPagination,
+    escapeLike,
+    cleanSearch
+} from "../utils/queryHelpers.js";
 
 
 // Generate URL-friendly slug
@@ -159,30 +165,79 @@ export const createBlog = async (req, res) => {
 };
 
 
-// Get All Blogs
+// Get All Blogs (Admin) - paginated
+// Query: ?page=1&limit=10&status=all|published|draft&search=text
 export const getAllBlogs = async (req, res) => {
     try {
-        const [blogs] = await db.execute(
-            `SELECT
-                id,
-                title,
-                slug,
-                division,
-                author,
-                cover_image,
-                short_description,
-                status,
-                is_featured,
-                created_at,
-                updated_at
-            FROM blogs
-            ORDER BY created_at DESC`
-        );
+        const { page, limit, offset } = parsePagination(req.query);
+        const search = cleanSearch(req.query.search);
+        const status = ["published", "draft"].includes(req.query.status)
+            ? req.query.status
+            : null;
+
+        const where = [];
+        const params = [];
+
+        if (status) {
+            where.push("status = ?");
+            params.push(status);
+        }
+
+        if (search) {
+            const like = `%${escapeLike(search)}%`;
+            where.push("(title LIKE ? OR division LIKE ?)");
+            params.push(like, like);
+        }
+
+        const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+
+        // LIMIT/OFFSET are validated integers (see parsePagination).
+        const [listResult, totalResult, countsResult] = await Promise.all([
+            db.execute(
+                `SELECT
+                    id,
+                    title,
+                    slug,
+                    division,
+                    author,
+                    cover_image,
+                    short_description,
+                    status,
+                    is_featured,
+                    created_at,
+                    updated_at
+                FROM blogs
+                ${whereSql}
+                ORDER BY created_at DESC, id DESC
+                LIMIT ${limit} OFFSET ${offset}`,
+                params
+            ),
+            db.execute(
+                `SELECT COUNT(*) AS total FROM blogs ${whereSql}`,
+                params
+            ),
+            // Header counters ignore the current filter/search.
+            db.execute(
+                "SELECT status, COUNT(*) AS total FROM blogs GROUP BY status"
+            )
+        ]);
+
+        const counts = { all: 0, published: 0, draft: 0 };
+        countsResult[0].forEach((row) => {
+            const n = Number(row.total);
+            counts.all += n;
+            if (counts[row.status] !== undefined) counts[row.status] = n;
+        });
 
         return res.status(200).json({
             success: true,
-            total: blogs.length,
-            blogs
+            blogs: listResult[0],
+            pagination: buildPagination({
+                page,
+                limit,
+                total: Number(totalResult[0][0].total)
+            }),
+            counts
         });
 
     } catch (error) {
@@ -489,6 +544,125 @@ export const updateBlog = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Failed to update blog"
+        });
+    }
+};
+
+// Update only the publish status (avoids GET + full PUT round trips)
+export const updateBlogStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+
+        if (!/^[1-9]\d*$/.test(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid blog ID"
+            });
+        }
+
+        if (!["draft", "published"].includes(status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid blog status"
+            });
+        }
+
+        const [blogs] = await db.execute(
+            "SELECT id FROM blogs WHERE id = ? LIMIT 1",
+            [id]
+        );
+
+        if (blogs.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Blog not found"
+            });
+        }
+
+        // Same rule as updateBlog: draft clears published_at,
+        // published keeps the first publish date.
+        await db.execute(
+            `UPDATE blogs SET
+                status = ?,
+                published_at = CASE
+                    WHEN ? = 'draft' THEN NULL
+                    ELSE COALESCE(published_at, NOW())
+                END
+             WHERE id = ?`,
+            [status, status, id]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Blog status updated successfully",
+            blog: { id: Number(id), status }
+        });
+
+    } catch (error) {
+        console.error("Update Blog Status Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update blog status"
+        });
+    }
+};
+
+// Update only the featured flag (only one blog can be featured)
+export const updateBlogFeatured = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { is_featured } = req.body;
+
+        if (!/^[1-9]\d*$/.test(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid blog ID"
+            });
+        }
+
+        if (typeof is_featured !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "is_featured must be true or false"
+            });
+        }
+
+        const [blogs] = await db.execute(
+            "SELECT id FROM blogs WHERE id = ? LIMIT 1",
+            [id]
+        );
+
+        if (blogs.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Blog not found"
+            });
+        }
+
+        if (is_featured) {
+            // One atomic statement: this blog on, every other blog off.
+            await db.execute("UPDATE blogs SET is_featured = (id = ?)", [id]);
+        } else {
+            await db.execute(
+                "UPDATE blogs SET is_featured = 0 WHERE id = ?",
+                [id]
+            );
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Featured status updated successfully",
+            blog: { id: Number(id), is_featured }
+        });
+
+    } catch (error) {
+        console.error("Update Blog Featured Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update featured status"
         });
     }
 };

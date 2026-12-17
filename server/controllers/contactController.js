@@ -4,6 +4,12 @@ import {
     serviceCatalog,
     CUSTOM_SERVICE
 } from "../constants/serviceCatalog.js";
+import {
+    parsePagination,
+    buildPagination,
+    escapeLike,
+    cleanSearch
+} from "../utils/queryHelpers.js";
 
 // POST: Submit contact form
 export const createContact = async (req, res) => {
@@ -28,7 +34,7 @@ export const createContact = async (req, res) => {
             custom_service_requirement,
             message
         } = req.body;
-      
+
 
         // Required fields
         if (
@@ -156,18 +162,71 @@ export const createContact = async (req, res) => {
 };
 
 
-// GET: All contact inquiries (Admin)
+// GET: Contact inquiries (Admin) - paginated
+// Query: ?page=1&limit=10&status=all|new|read|replied&search=text
 export const getContacts = async (req, res) => {
     try {
-        const [contacts] = await db.execute(
-            `SELECT * FROM contacts
-             ORDER BY created_at DESC`
-        );
+        const { page, limit, offset } = parsePagination(req.query);
+        const search = cleanSearch(req.query.search);
+        const status = ["new", "read", "replied"].includes(req.query.status)
+            ? req.query.status
+            : null;
+
+        const where = [];
+        const params = [];
+
+        if (status) {
+            where.push("status = ?");
+            params.push(status);
+        }
+
+        if (search) {
+            const like = `%${escapeLike(search)}%`;
+            where.push(
+                `(name LIKE ? OR email LIKE ? OR phone LIKE ?
+                  OR division LIKE ? OR service LIKE ?
+                  OR custom_service_requirement LIKE ? OR source LIKE ?)`
+            );
+            params.push(like, like, like, like, like, like, like);
+        }
+
+        const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+
+        // LIMIT/OFFSET are validated integers (see parsePagination).
+        const [listResult, totalResult, countsResult] = await Promise.all([
+            db.execute(
+                `SELECT * FROM contacts
+                 ${whereSql}
+                 ORDER BY created_at DESC, id DESC
+                 LIMIT ${limit} OFFSET ${offset}`,
+                params
+            ),
+            db.execute(
+                `SELECT COUNT(*) AS total FROM contacts ${whereSql}`,
+                params
+            ),
+            // Status tab counters ignore the current filter/search.
+            db.execute(
+                "SELECT status, COUNT(*) AS total FROM contacts GROUP BY status"
+            )
+        ]);
+
+        const counts = { all: 0, new: 0, read: 0, replied: 0 };
+        countsResult[0].forEach((row) => {
+            const n = Number(row.total);
+            counts.all += n;
+            if (counts[row.status] !== undefined) counts[row.status] = n;
+        });
 
         return res.status(200).json({
             success: true,
-            count: contacts.length,
-            contacts
+            contacts: listResult[0],
+            pagination: buildPagination({
+                page,
+                limit,
+                total: Number(totalResult[0][0].total)
+            }),
+            counts
         });
 
     } catch (error) {

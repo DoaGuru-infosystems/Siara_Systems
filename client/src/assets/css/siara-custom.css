@@ -8130,3 +8130,38 @@ body {
   overflow-x: auto;
   margin-bottom: 14px;
 }
+
+/* ===== Admin: pagination + refreshing state ===== */
+.siara-admin-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.siara-admin-pager-info,
+.siara-admin-pager-page {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.siara-admin-pager-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.siara-dir-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.siara-admin-table-wrap.is-refreshing {
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
