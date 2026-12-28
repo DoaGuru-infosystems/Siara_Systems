@@ -8165,3 +8165,333 @@ body {
   opacity: 0.6;
   transition: opacity 0.15s ease;
 }
+
+
+/* --------------------------------------------------------------------------
+   Admin Inquiries UI Enhancements (inquiries-ui)
+   -------------------------------------------------------------------------- */
+.siara-inq-search {
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+
+.siara-inq-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.siara-inq-tab-count {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.siara-inq-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.siara-inq-table th:nth-child(1) {
+  width: 36%;
+}
+
+.siara-inq-table th:nth-child(2) {
+  width: 44%;
+}
+
+.siara-inq-table th:nth-child(3) {
+  width: 20%;
+}
+
+.siara-inq-row {
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.siara-inq-row:focus-visible {
+  outline: 2px solid var(--td-theme-primary);
+  outline-offset: -2px;
+}
+
+.siara-inq-row.is-selected-row td {
+  background: var(--td-grey-1);
+}
+
+.siara-inq-row.is-selected-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--td-theme-primary);
+}
+
+.siara-inq-client-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.siara-inq-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--td-theme-primary);
+  flex-shrink: 0;
+}
+
+.siara-inq-name-bold {
+  font-weight: 700;
+  color: var(--td-theme-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.siara-inq-name-normal {
+  font-weight: 500;
+  color: var(--td-theme-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.siara-inq-division {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--td-theme-primary);
+}
+
+.siara-inq-truncate {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.siara-inq-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.siara-inq-source-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--td-grey-1);
+  color: var(--td-grey-2);
+  border: 1px solid var(--td-common-line);
+}
+
+.siara-inq-rel-time {
+  font-size: 11.5px;
+  color: var(--td-grey-3);
+}
+
+@media (min-width: 992px) {
+  .siara-inq-detail-col {
+    position: sticky;
+    top: 1rem;
+    align-self: flex-start;
+  }
+}
+
+.siara-inq-detail-meta {
+  margin-bottom: 16px;
+}
+
+.siara-inq-detail-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--td-theme-primary);
+  margin-bottom: 4px;
+}
+
+.siara-inq-detail-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--td-grey-2);
+  word-break: break-word;
+}
+
+.siara-inq-detail-origin {
+  font-size: 12.5px;
+  color: var(--td-grey-3);
+  margin-top: 4px;
+}
+
+.siara-inq-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--td-grey-3);
+  margin-bottom: 6px;
+}
+
+.siara-inq-message-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--td-grey-1);
+  border: 1px solid var(--td-common-line);
+  margin-bottom: 14px;
+}
+
+.siara-inq-message-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--td-theme-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.siara-inq-service-box {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+}
+
+.siara-inq-service-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--td-theme-primary);
+}
+
+.siara-inq-service-row + .siara-inq-service-row {
+  margin-top: 4px;
+}
+
+.siara-inq-service-key {
+  font-weight: 600;
+  color: var(--td-grey-2);
+}
+
+.siara-inq-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.siara-inq-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  text-decoration: none;
+}
+
+.siara-inq-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.siara-inq-footer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--td-common-line);
+}
+
+.siara-inq-status-control {
+  display: flex;
+  flex-direction: column;
+}
+
+.siara-inq-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--td-grey-1);
+  border: 1px solid var(--td-common-line);
+}
+
+.siara-inq-seg-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--td-grey-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.siara-inq-seg-btn:hover:not(:disabled) {
+  color: var(--td-theme-primary);
+}
+
+.siara-inq-seg-btn.is-active {
+  background: var(--td-theme-primary);
+  color: var(--td-common-white);
+}
+
+.siara-inq-seg-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.siara-inq-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.siara-inq-delete-confirm {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--td-grey-1);
+  border: 1px solid var(--td-common-line);
+}
+
+.siara-inq-delete-confirm-text {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--td-theme-primary);
+}
+
+.siara-inq-delete-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.siara-inq-confirm-yes,
+.siara-inq-confirm-cancel {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 575px) {
+  .siara-inq-table {
+    table-layout: auto;
+  }
+
+  .siara-inq-table th:nth-child(1),
+  .siara-inq-table th:nth-child(2),
+  .siara-inq-table th:nth-child(3) {
+    width: auto;
+  }
+}
