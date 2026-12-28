@@ -1,7 +1,7 @@
 import React, { useEffect, Suspense, lazy } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
-// Lazy-loaded routes for our approved 7 pages + 404 fallback
+// Lazy-loaded routes + 404 fallback
 const HomeFour = lazy(() =>
   import("./pages/home/HomeFour").then((m) => ({ default: m.HomeFour }))
 );
@@ -13,6 +13,9 @@ const Service = lazy(() =>
 );
 const CategoryPage = lazy(() =>
   import("./pages/service/CategoryPage").then((m) => ({ default: m.CategoryPage }))
+);
+const ServiceDetail = lazy(() =>
+  import("./pages/service/ServiceDetail").then((m) => ({ default: m.ServiceDetail }))
 );
 const Portfolio = lazy(() =>
   import("./pages/portfolio/Portfolio").then((m) => ({ default: m.Portfolio }))
@@ -129,7 +132,7 @@ function App() {
   return (
     <Suspense fallback={<PageLoadingFallback />}>
       <Routes>
-        {/* Exactly 7 pages + 404 fallback */}
+        {/* Public Routes + 404 fallback */}
         <Route path="/" element={<HomeFour />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Service />} />
@@ -142,6 +145,7 @@ function App() {
           element={<CategoryPage categorySlug="creative-media" />}
         />
         <Route path="/services/:categorySlug" element={<CategoryPage />} />
+        <Route path="/services/:categorySlug/:serviceSlug" element={<ServiceDetail />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/blog" element={<Blog />} />

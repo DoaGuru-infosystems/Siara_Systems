@@ -241,7 +241,7 @@ export const ServicesDirectory = () => {
 
               <div className="row g-4">
                 {category.services.map((service, index) => {
-                  const targetUrl = `/services/${category.slug}#${service.slug}`;
+                  const targetUrl = `/services/${category.slug}/${service.slug}`;
                   return (
                     <div
                       key={service.slug}

@@ -8,7 +8,7 @@
  *
  * Rules:
  * - Counts are computed dynamically, never hardcoded.
- * - Each service links to its category page anchor: /services/<category-slug>#<service-slug>
+ * - Each service links to its dedicated page: /services/<category-slug>/<service-slug>
  */
 
 export const serviceCategories = [
@@ -317,7 +317,7 @@ export const allServices = serviceCategories.flatMap((category) =>
     ...service,
     categoryTitle: category.title,
     categorySlug: category.slug,
-    href: `/services/${category.slug}#${service.slug}`,
+    href: `/services/${category.slug}/${service.slug}`,
   }))
 )
 

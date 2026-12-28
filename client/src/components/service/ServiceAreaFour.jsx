@@ -14,7 +14,7 @@ export const ServiceAreaFour = () => {
     ...s,
     categoryTitle: currentCategory.title,
     categorySlug: currentCategory.slug,
-    href: `/services/${currentCategory.slug}#${s.slug}`,
+    href: `/services/${currentCategory.slug}/${s.slug}`,
   }));
 
   // Selected service on the live stage

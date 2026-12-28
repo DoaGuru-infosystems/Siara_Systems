@@ -95,7 +95,7 @@ export const Navbar = () => {
                     {category.services.map((service) => (
                       <li key={service.slug}>
                         <Link
-                          to={`/services/${category.slug}#${service.slug}`}
+                          to={`/services/${category.slug}/${service.slug}`}
                           className="siara-service-link"
                           onClick={() => setIsMegaMenuOpen(false)}
                         >
