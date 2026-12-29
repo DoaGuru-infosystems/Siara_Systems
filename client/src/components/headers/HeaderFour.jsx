@@ -26,7 +26,7 @@ export const HeaderFour = () => {
   };
 
   return (
-    <header>
+    <header className="siara-site-header">
       <div className="td-header-area">
         {/* Top Header Bar */}
         <div className="td-header-top td-black-bg-2 d-none d-md-block">

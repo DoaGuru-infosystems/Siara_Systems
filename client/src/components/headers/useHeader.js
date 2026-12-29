@@ -21,24 +21,38 @@ export const useHeaderLang = () => {
 
 export const useHeaderSticky = () => {
   useEffect(() => {
-    const handleScroll = () => {
-      const scroll = window.scrollY;
-      const headerSticky = document.getElementById("header-sticky");
+    const syncTopBarOffset = () => {
+      const headerEl = document.querySelector(".siara-site-header");
+      const topBar = headerEl?.querySelector(".td-header-top");
+      const topBarHeight = topBar ? topBar.getBoundingClientRect().height : 0;
+      if (headerEl) {
+        headerEl.style.setProperty("--siara-topbar-h", `${topBarHeight}px`);
+      }
+      return topBarHeight;
+    };
 
-      if (headerSticky) {
-        if (scroll < 100) {
-          headerSticky.classList.remove("td-header-sticky");
-        } else {
-          headerSticky.classList.add("td-header-sticky");
-        }
+    const handleScroll = () => {
+      const threshold = syncTopBarOffset();
+      const headerSticky = document.getElementById("header-sticky");
+      if (!headerSticky) return;
+
+      if (window.scrollY <= threshold) {
+        headerSticky.classList.remove("td-header-sticky");
+      } else {
+        headerSticky.classList.add("td-header-sticky");
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
 
-    // Cleanup function to remove the event listener
+    // Cleanup function to remove the event listeners
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      const headerSticky = document.getElementById("header-sticky");
+      if (headerSticky) headerSticky.classList.remove("td-header-sticky");
     };
   }, []);
 };
