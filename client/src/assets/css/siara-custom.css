@@ -8746,3 +8746,63 @@ body {
   -webkit-animation: none !important;
   animation: none !important;
 }
+
+/* Restored About Hero Eyebrow + Divisions Photo Carousel Cards */
+.siara-about-hero-eyebrow {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--td-common-white);
+}
+
+.siara-about-div-slide-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--td-common-white);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 28, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.siara-about-div-slide-card.is-active {
+  border-color: var(--td-theme-primary);
+  box-shadow: 0 24px 48px rgba(11, 138, 123, 0.18);
+}
+
+.siara-about-div-slide-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #141a1e;
+  text-decoration: none;
+}
+
+.siara-about-div-slide-card:hover .siara-about5-img {
+  transform: scale(1.06);
+}
+
+.siara-about-div-slide-card:hover .siara-about5-arrow {
+  background: var(--td-theme-primary);
+  color: var(--td-common-white);
+  transform: translate(2px, -2px);
+}
+
+.siara-about-div-slide-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.siara-about-div-slide-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--td-text-body);
+  margin-bottom: 18px;
+}
+
+.siara-about5-swiper .swiper-slide {
+  height: auto;
+}

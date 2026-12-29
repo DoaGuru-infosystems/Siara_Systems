@@ -4,9 +4,13 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Layout } from "../../layouts/Layout";
 import { Seo } from "../../components/common/Seo";
 import { Icon } from "../../components/common/Icon";
+import { AboutHeroCards } from "../../components/about/AboutHeroCards";
+import { AboutDivisionsCarousel } from "../../components/about/AboutDivisionsCarousel";
 import { serviceCategories, totalServiceCount } from "../../data/services";
 import { aboutPageData } from "../../data/aboutPage";
 import { SITE_NAME, SITE_URL } from "../../config/site";
+
+// Timeline/Team/Clients hidden until real data exists; see aboutPage.js fields.
 
 function formatServiceCount(text) {
   return typeof text === "string"
@@ -36,6 +40,21 @@ export const About = () => {
 
   const canonicalUrl = `${SITE_URL}/about`;
   const orgId = `${SITE_URL}/#organization`;
+
+  const resolvedDivisions = (divisions?.items || [])
+    .map((divItem, idx) => {
+      const cat = serviceCategories.find((c) => c.slug === divItem.slug);
+      if (!cat) return null;
+      return {
+        slug: cat.slug,
+        title: cat.title,
+        step: String(idx + 1).padStart(2, "0"),
+        serviceCount: cat.services.length,
+        description: divItem.description,
+        ctaLabel: divItem.ctaLabel,
+      };
+    })
+    .filter(Boolean);
 
   // telephone, email, logo, sameAs, and foundingDate are omitted until
   // real, non-placeholder company contact details are confirmed.
@@ -113,155 +132,59 @@ export const About = () => {
         jsonLd={jsonLdGraph}
       />
 
-      {/* 1. Hero */}
-      {hero && (
-        <section className="siara-inner-hero siara-svc-hero">
-          <div className="siara-inner-hero-overlay" aria-hidden="true"></div>
-          <div className="container position-relative z-2">
-            <div className="siara-svc-hero-inner">
-              <nav className="siara-breadcrumb-pill mb-25" aria-label="Breadcrumb">
-                <Link to="/" className="siara-breadcrumb-home">
-                  <Icon name="house" className="me-1" aria-hidden="true" />
-                  Home
-                </Link>
-                <span className="siara-breadcrumb-sep" aria-hidden="true">/</span>
-                <span className="siara-breadcrumb-current" aria-current="page">
-                  About Us
-                </span>
-              </nav>
+      {/* 1. Hero with restored 3D stacked division card deck */}
+      {hero && <AboutHeroCards hero={hero} divisions={resolvedDivisions} />}
 
-              {hero.eyebrow && (
-                <div className="siara-about-eyebrow-container mb-15">
-                  <span className="siara-about-eyebrow-pill">{hero.eyebrow}</span>
-                </div>
-              )}
-
-              <h1 className="siara-inner-hero-title siara-svc-hero-title">
-                {hero.h1}
-              </h1>
-
-              {hero.paragraph && (
-                <p className="siara-inner-hero-desc mb-20">{hero.paragraph}</p>
-              )}
-
-              {hero.tagline && (
-                <p className="siara-about-hero-tagline mb-30">{hero.tagline}</p>
-              )}
-
-              <div className="siara-inner-hero-actions">
-                {hero.primaryCta && (
-                  <Link
-                    to={hero.primaryCta.href}
-                    className="siara-footer-btn-primary"
-                  >
-                    <span>{hero.primaryCta.label}</span>
-                    <Icon name="arrow-right" aria-hidden="true" />
-                  </Link>
-                )}
-                {hero.secondaryCta && (
-                  <Link
-                    to={hero.secondaryCta.href}
-                    className="siara-footer-btn-ghost"
-                  >
-                    <span>{hero.secondaryCta.label}</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 2. Our Story */}
+      {/* 2. Our Story (2-column editorial layout) */}
       {story && (
-        <section className="siara-svc-section pt-80 pb-60">
+        <section className="siara-svc-section pt-80 pb-80">
           <div className="container">
-            <div className="siara-svc-narrow">
-              {story.eyebrow && (
-                <div className="siara-about-eyebrow-container mb-15">
-                  <span className="siara-about-eyebrow-pill">
-                    {story.eyebrow}
-                  </span>
-                </div>
-              )}
-              <h2 className="siara-about-headline mb-20">{story.h2}</h2>
-              {story.paragraphs?.map((para, idx) => (
-                <p key={idx} className="siara-svc-body-p">
-                  {para}
-                </p>
-              ))}
-              {story.foundingLine && (
-                <p className="siara-svc-note mt-20 mb-0">{story.foundingLine}</p>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 3. What We Do — Four Divisions */}
-      {divisions && (
-        <section className="siara-svc-section siara-svc-section-alt pt-70 pb-70">
-          <div className="container">
-            <div className="mb-35">
-              {divisions.eyebrow && (
-                <div className="siara-about-eyebrow-container mb-15">
-                  <span className="siara-about-eyebrow-pill">
-                    {divisions.eyebrow}
-                  </span>
-                </div>
-              )}
-              <h2 className="siara-about-headline mb-15">{divisions.h2}</h2>
-              {divisions.intro && (
-                <p className="siara-svc-body-p mb-0">{divisions.intro}</p>
-              )}
-            </div>
-
-            <div className="row g-4">
-              {divisions.items?.map((divItem) => {
-                const cat = serviceCategories.find(
-                  (c) => c.slug === divItem.slug
-                );
-                if (!cat) return null;
-                return (
-                  <div key={cat.slug} className="col-md-6 d-flex">
-                    <div className="siara-about-div-card w-100">
-                      <h3 className="siara-svc-card-h3">{cat.title}</h3>
-                      <p className="siara-svc-body-p mb-20">
-                        {divItem.description}
-                      </p>
-                      <Link
-                        to={`/services/${cat.slug}`}
-                        className="siara-cat-detail-explore-btn mt-auto align-self-start"
-                      >
-                        <span>{divItem.ctaLabel}</span>
-                        <Icon name="arrow-right" aria-hidden="true" />
-                      </Link>
-                    </div>
+            <div className="row g-4 g-lg-5 align-items-start">
+              <div className="col-lg-5">
+                {story.eyebrow && (
+                  <div className="siara-about-eyebrow-container mb-15">
+                    <span className="siara-about-eyebrow-pill">
+                      {story.eyebrow}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
+                )}
+                <h2 className="siara-about-headline mb-0">{story.h2}</h2>
+              </div>
 
-            {(divisions.servicesLine || divisions.cta) && (
-              <div className="siara-about-div-footer mt-35">
-                {divisions.servicesLine && (
-                  <p className="siara-svc-body-p mb-0">
-                    {formatServiceCount(divisions.servicesLine)}
+              <div className="col-lg-7">
+                {story.paragraphs?.map((para, idx) => (
+                  <p
+                    key={idx}
+                    className={`siara-svc-body-p ${
+                      idx === story.paragraphs.length - 1 && !story.foundingLine
+                        ? "mb-0"
+                        : ""
+                    }`}
+                  >
+                    {para}
+                  </p>
+                ))}
+                {story.foundingLine && (
+                  <p className="siara-svc-note mt-20 mb-0">
+                    {story.foundingLine}
                   </p>
                 )}
-                {divisions.cta && (
-                  <Link
-                    to={divisions.cta.href}
-                    className="siara-cat-detail-explore-btn"
-                  >
-                    <span>{divisions.cta.label}</span>
-                    <Icon name="arrow-right" aria-hidden="true" />
-                  </Link>
-                )}
               </div>
-            )}
+            </div>
           </div>
         </section>
+      )}
+
+      {/* 3. What We Do — Restored Divisions Photo Carousel with Tabs */}
+      {divisions && (
+        <AboutDivisionsCarousel
+          eyebrow={divisions.eyebrow}
+          h2={divisions.h2}
+          intro={divisions.intro}
+          servicesLine={formatServiceCount(divisions.servicesLine)}
+          cta={divisions.cta}
+          divisions={resolvedDivisions}
+        />
       )}
 
       {/* 4. Mission, Vision & Values */}
