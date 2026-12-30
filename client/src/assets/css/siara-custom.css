@@ -8747,62 +8747,214 @@ body {
   animation: none !important;
 }
 
-/* Restored About Hero Eyebrow + Divisions Photo Carousel Cards */
+/* Restored About Hero Eyebrow + Redesigned Single-Container Divisions Carousel */
 .siara-about-hero-eyebrow {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.22);
   color: var(--td-common-white);
 }
 
-.siara-about-div-slide-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 20px;
-  overflow: hidden;
+.siara-about-div-showcase {
   background: var(--td-common-white);
   border: 1px solid #e2e8f0;
-  box-shadow: 0 18px 40px rgba(15, 23, 28, 0.08);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 22px 52px rgba(15, 23, 28, 0.06);
 }
 
-.siara-about-div-slide-card.is-active {
+.siara-about-div-showcase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.siara-about-div-tab-sm {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.siara-about-div-nav-sm {
+  width: 36px;
+  height: 36px;
+}
+
+.siara-about-div-showcase-track {
+  overflow: hidden;
+  padding: 4px 2px 12px;
+  border-radius: 16px;
+}
+
+.siara-about-div-card-v2 {
+  display: flex;
+  flex-direction: column;
+  min-height: 410px;
+  background: var(--td-common-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(15, 23, 28, 0.04);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.siara-about-div-card-v2:hover,
+.siara-about-div-card-v2.is-active {
   border-color: var(--td-theme-primary);
-  box-shadow: 0 24px 48px rgba(11, 138, 123, 0.18);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(11, 138, 123, 0.14);
 }
 
-.siara-about-div-slide-media {
+.siara-about-div-card-v2-media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  height: 210px;
   overflow: hidden;
   background: #141a1e;
   text-decoration: none;
 }
 
-.siara-about-div-slide-card:hover .siara-about5-img {
+.siara-about-div-card-v2-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.siara-about-div-card-v2:hover .siara-about-div-card-v2-img {
   transform: scale(1.06);
 }
 
-.siara-about-div-slide-card:hover .siara-about5-arrow {
+.siara-about-div-card-v2-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 28, 0.42) 0%,
+    rgba(15, 23, 28, 0.08) 48%,
+    rgba(15, 23, 28, 0.6) 100%
+  );
+  pointer-events: none;
+}
+
+.siara-about-div-card-v2-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.siara-about-div-card-v2-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 28, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--td-common-white);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.siara-about-div-card-v2-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--td-heading-primary);
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(15, 23, 28, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.siara-about-div-card-v2:hover .siara-about-div-card-v2-arrow {
   background: var(--td-theme-primary);
   color: var(--td-common-white);
   transform: translate(2px, -2px);
 }
 
-.siara-about-div-slide-body {
+.siara-about-div-card-v2-body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 20px 22px 22px;
+  padding: 22px 22px 24px;
 }
 
-.siara-about-div-slide-desc {
+.siara-about-div-card-v2-title {
+  font-family: var(--td-ff-p, "Poppins", sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--td-heading-primary);
+  margin-bottom: 10px;
+}
+
+.siara-about-div-card-v2-desc {
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--td-text-body);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.siara-about-div-card-v2-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--td-theme-primary);
+  color: var(--td-common-white);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siara-about-div-card-v2-cta:hover,
+.siara-about-div-card-v2-cta:focus-visible {
+  color: var(--td-common-white);
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(11, 138, 123, 0.22);
+}
+
+.siara-about-div-showcase-foot {
+  padding-top: 12px;
 }
 
 .siara-about5-swiper .swiper-slide {
   height: auto;
+}
+
+@media (max-width: 767px) {
+  .siara-about-div-card-v2 {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .siara-about-div-showcase {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .siara-about-div-card-v2-media {
+    height: 175px;
+  }
+
+  .siara-about-div-card-v2-body {
+    padding: 18px;
+  }
 }
