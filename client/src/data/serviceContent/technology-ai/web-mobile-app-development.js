@@ -288,7 +288,7 @@ export default {
         text: "internal systems, ERP and workflow software for your own company.",
       },
       {
-        slug: "ui-ux-digital-product-design",
+        slug: "ui-ux-product-design",
         text: "interface and experience design for your website or app.",
       },
       {

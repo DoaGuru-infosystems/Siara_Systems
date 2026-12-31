@@ -294,7 +294,7 @@ export default {
         text: "websites and Android/iOS apps that sit alongside your product.",
       },
       {
-        slug: "ui-ux-digital-product-design",
+        slug: "ui-ux-product-design",
         text: "product interface and experience design for your platform.",
       },
     ],

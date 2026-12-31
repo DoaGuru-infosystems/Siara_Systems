@@ -74,7 +74,7 @@ export const serviceCategories = [
         icon: 'fa-light fa-cloud',
       },
       {
-        slug: 'ui-ux-digital-product-design',
+        slug: 'ui-ux-product-design',
         name: 'UI/UX & Digital Product Design',
         menuLabel: 'UI/UX & Product Design',
         description: 'Product design, prototyping and digital experiences',

@@ -3,13 +3,9 @@
  * Source: 08-ui-ux-product-design.pdf (SEO team, 30 Dec 2026). Copy is verbatim.
  * Not rendered: DEV NOTEs, SEO map, schema checklist, keyword summary, linking map.
  * `imageAlts`: use only when real images are added.
- *
- * SLUG NOTE: the PDF proposes the URL /services/technology-ai/ui-ux-product-design,
- * but the existing slug in serviceDetailsData.js / menu anchors is "ui-ux-digital-product-design".
- * This file uses the existing slug so it matches the data. See the hand-off message.
  */
 export default {
-  slug: "ui-ux-digital-product-design",
+  slug: "ui-ux-product-design",
   categorySlug: "technology-ai",
 
   seo: {
