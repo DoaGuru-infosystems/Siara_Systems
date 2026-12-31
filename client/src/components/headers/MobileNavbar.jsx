@@ -9,7 +9,7 @@ import { Icon } from "../common/Icon";
  * MobileNavbar Component:
  * - Off-canvas mobile navigation drawer
  * - 2-level accordion for Services: Categories -> Individual Services
- * - Scrollable internally so all 15 services remain accessible
+ * - Scrollable internally so all services remain accessible
  * - Closes smoothly when a link is clicked or Escape is pressed
  */
 export const MobileNavbar = () => {
@@ -113,7 +113,7 @@ export const MobileNavbar = () => {
                             {category.services.map((service) => (
                               <Link
                                 key={service.slug}
-                                to={`/services/${category.slug}#${service.slug}`}
+                                to={`/services/${category.slug}/${service.slug}`}
                                 className="siara-mobile-service-item"
                                 onClick={closeOffCanvas}
                               >

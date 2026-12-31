@@ -8,7 +8,7 @@
  *
  * Rules:
  * - Counts are computed dynamically, never hardcoded.
- * - Each service links to its category page anchor: /services/<category-slug>#<service-slug>
+ * - Each service links to its dedicated page: /services/<category-slug>/<service-slug>
  */
 
 export const serviceCategories = [
@@ -74,7 +74,7 @@ export const serviceCategories = [
         icon: 'fa-light fa-cloud',
       },
       {
-        slug: 'ui-ux-digital-product-design',
+        slug: 'ui-ux-product-design',
         name: 'UI/UX & Digital Product Design',
         menuLabel: 'UI/UX & Product Design',
         description: 'Product design, prototyping and digital experiences',
@@ -317,7 +317,7 @@ export const allServices = serviceCategories.flatMap((category) =>
     ...service,
     categoryTitle: category.title,
     categorySlug: category.slug,
-    href: `/services/${category.slug}#${service.slug}`,
+    href: `/services/${category.slug}/${service.slug}`,
   }))
 )
 

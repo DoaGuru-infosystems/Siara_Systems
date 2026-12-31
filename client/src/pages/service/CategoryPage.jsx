@@ -1,72 +1,74 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useParams } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Layout } from "../../layouts/Layout";
 import { serviceCategories, totalServiceCount } from "../../data/services";
 import { servicesDetailsData } from "../../data/serviceDetailsData";
 import { categoryFaqsData } from "../../data/categoryFaqs";
+import { isServiceReady, loadServiceContent } from "../../data/serviceContent";
 import { ErrorPage } from "../error/ErrorPage";
-import { FORM_DEMO_NOTICE } from "../../data/forms";
 import categoryTechAiImg from "../../assets/img/service/category-tech-ai.webp";
 import categoryCreativeMediaImg from "../../assets/img/service/category-creative-media.webp";
 import { Icon } from "../../components/common/Icon";
 
 export const CategoryPage = ({ categorySlug: propSlug }) => {
   const params = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const slug = propSlug || params.categorySlug || "technology-ai";
 
-  // Enforce slug validation against defined serviceCategories
-  const matchedCategory = serviceCategories.find((c) => c.slug === slug);
-  if (!matchedCategory) {
-    return <ErrorPage />;
-  }
-
-  const category = matchedCategory;
-  const otherCategories = serviceCategories.filter((c) => c.slug !== slug);
+  const category = serviceCategories.find((c) => c.slug === slug) || null;
+  const otherCategories = category
+    ? serviceCategories.filter((c) => c.slug !== slug)
+    : [];
 
   const categoryImg =
     slug === "technology-ai" || slug === "business-consulting"
       ? categoryTechAiImg
       : categoryCreativeMediaImg;
 
-  const faqs = categoryFaqsData[slug] || [];
+  const faqs = category ? categoryFaqsData[slug] || [] : [];
   const [openFaqId, setOpenFaqId] = useState(faqs[0]?.id || null);
+  const [divisionCopies, setDivisionCopies] = useState({});
   const prefersReducedMotion = useReducedMotion();
 
-  // Active service in sidebar tracked via IntersectionObserver
-  const [activeServiceSlug, setActiveServiceSlug] = useState(
-    category.services[0]?.slug || ""
-  );
-  const [highlightedServiceSlug, setHighlightedServiceSlug] = useState(null);
-  const highlightTimerRef = useRef(null);
-  const scrollLockTimerRef = useRef(null);
-  const isProgrammaticScrollRef = useRef(false);
-
-  // Sync active sidebar item & first open FAQ when switching categories
+  // Sync first open FAQ when switching categories
   useEffect(() => {
-    setActiveServiceSlug(category.services[0]?.slug || "");
-    setHighlightedServiceSlug(null);
     setOpenFaqId((categoryFaqsData[slug] || [])[0]?.id || null);
-  }, [slug, category]);
+  }, [slug]);
 
+  // Dynamically load Part B divisionCopy for any ready services in this category
   useEffect(() => {
-    return () => {
-      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
-      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
-    };
-  }, []);
+    if (!category) return undefined;
+    let cancelled = false;
+    const readyServices = category.services.filter((s) => isServiceReady(s.slug));
+    if (readyServices.length === 0) {
+      setDivisionCopies({});
+      return undefined;
+    }
 
-  // Compact sidebar form state
-  const [sidebarForm, setSidebarForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [formStatus, setFormStatus] = useState("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+    Promise.all(
+      readyServices.map(async (s) => {
+        const content = await loadServiceContent(s.slug);
+        return [s.slug, content?.divisionCopy || null];
+      })
+    ).then((entries) => {
+      if (cancelled) return;
+      const map = {};
+      entries.forEach(([sSlug, copy]) => {
+        if (copy) map[sSlug] = copy;
+      });
+      setDivisionCopies(map);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [category]);
 
   // Unique document title and meta description per category (strictly only real services)
   useEffect(() => {
+    if (!category) return;
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
       metaDesc = document.createElement("meta");
@@ -80,136 +82,28 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
       .join(", ")}.`;
   }, [slug, category]);
 
-  // Scroll to hash target on initial mount or category change
+  // Redirect legacy hash links (e.g. /services/technology-ai#custom-software-development)
+  // to the dedicated service page URL
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) {
-      const targetId = hash.replace("#", "");
-      const scrollToEl = () => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          const header = document.querySelector(".header-sticky, #header-sticky, .tg-header__area");
-          let headerHeight = header ? header.getBoundingClientRect().height : 90;
-          if (headerHeight < 70) headerHeight = 90;
-          const targetOffset = headerHeight + 24;
-          const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-          window.scrollTo({
-            top: Math.max(0, elementPosition - targetOffset),
-            behavior: "instant",
-          });
-        }
-      };
-      scrollToEl();
-      const t1 = setTimeout(scrollToEl, 80);
-      const t2 = setTimeout(scrollToEl, 250);
-      const t3 = setTimeout(scrollToEl, 500);
-      return () => {
-        clearTimeout(t1);
-        clearTimeout(t2);
-        clearTimeout(t3);
-      };
-    }
-  }, [slug]);
-
-  // IntersectionObserver to sync active state with section in view
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isProgrammaticScrollRef.current) return;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveServiceSlug(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-120px 0px -55% 0px",
-        threshold: 0.1,
-      }
-    );
-
-    category.services.forEach((s) => {
-      const el = document.getElementById(s.slug);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [category.slug]);
-
-  const handleSidebarClick = (e, targetSlug) => {
-    e.preventDefault();
-    const el = document.getElementById(targetSlug);
-    if (el) {
-      const header = document.querySelector(".header-sticky, #header-sticky, .tg-header__area");
-      let headerHeight = header ? header.getBoundingClientRect().height : 90;
-      if (headerHeight < 70) headerHeight = 90;
-      const targetOffset = headerHeight + 24;
-      const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-
-      isProgrammaticScrollRef.current = true;
-      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
-      scrollLockTimerRef.current = setTimeout(() => {
-        isProgrammaticScrollRef.current = false;
-      }, 750);
-
-      window.scrollTo({
-        top: Math.max(0, elementPosition - targetOffset),
-        behavior: prefersReducedMotion ? "auto" : "smooth",
+    if (!category) return;
+    const rawHash = location.hash ? location.hash.replace(/^#/, "") : "";
+    if (!rawHash) return;
+    const legacySlugAliases = {
+      "ui-ux-digital-product-design": "ui-ux-product-design",
+    };
+    const resolvedHash = legacySlugAliases[rawHash] || rawHash;
+    const matchedService = category.services.find((s) => s.slug === resolvedHash);
+    if (matchedService) {
+      navigate(`/services/${category.slug}/${matchedService.slug}`, {
+        replace: true,
       });
-
-      window.history.pushState(null, "", `#${targetSlug}`);
-      setActiveServiceSlug(targetSlug);
-
-      // Trigger arrival highlight animation on the target left-side card
-      setHighlightedServiceSlug(null);
-      requestAnimationFrame(() => {
-        setHighlightedServiceSlug(targetSlug);
-      });
-      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
-      highlightTimerRef.current = setTimeout(() => {
-        setHighlightedServiceSlug(null);
-      }, 1300);
     }
-  };
+  }, [location.hash, category, navigate]);
 
-  const handleFormChange = (e) => {
-    const { name, value } = e.target;
-    setSidebarForm((prev) => ({ ...prev, [name]: value }));
-    if (formStatus === "error") {
-      setFormStatus("idle");
-      setErrorMessage("");
-    }
-  };
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (!sidebarForm.name.trim()) {
-      setFormStatus("error");
-      setErrorMessage("Please enter your name.");
-      return;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!sidebarForm.email.trim() || !emailRegex.test(sidebarForm.email.trim())) {
-      setFormStatus("error");
-      setErrorMessage("Please enter a valid email.");
-      return;
-    }
-    if (!sidebarForm.message.trim() || sidebarForm.message.trim().length < 8) {
-      setFormStatus("error");
-      setErrorMessage("Message should be at least 8 characters.");
-      return;
-    }
-
-    setFormStatus("submitting");
-    /**
-     * TODO [Backend Integration]:
-     * Connect this compact sidebar inquiry handler to your backend endpoint or CRM
-     */
-    setTimeout(() => {
-      setFormStatus("success");
-      setSidebarForm({ name: "", email: "", message: "" });
-    }, 400);
-  };
+  // Enforce slug validation against defined serviceCategories
+  if (!category) {
+    return <ErrorPage />;
+  }
 
   return (
     <Layout
@@ -219,6 +113,11 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
       breadcrumbSubtitle="Services"
       breadcrumbDescription={category.description}
       breadcrumbBottomText={category.title}
+      breadcrumbItems={[
+        { label: "Home", to: "/" },
+        { label: "Services", to: "/services" },
+        { label: category.title },
+      ]}
     >
       <div className="siara-cat-page-area pt-110 pb-110">
         <div className="container">
@@ -252,36 +151,40 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                     </span>
                   </div>
 
-                  <h2 className="siara-about-headline mb-15" style={{ fontSize: "clamp(26px, 2.8vw, 36px)" }}>
+                  <h2 className="siara-about-headline mb-0" style={{ fontSize: "clamp(26px, 2.8vw, 36px)" }}>
                     {category.title}{" "}
                     <span className="siara-about-headline-accent">Capabilities</span>.
                   </h2>
-
-                  <p className="siara-cat-overview-desc mb-0">
-                    {category.description}
-                  </p>
                 </div>
               </motion.div>
 
               {/* Section 2: One Redesigned Card Per Service */}
               <div className="siara-cat-detail-list">
                 {category.services.map((service, index) => {
-                  const details = servicesDetailsData[service.slug] || {
+                  const fallbackDetails = servicesDetailsData[service.slug] || {
                     summary: service.description,
                     whatItIs: service.description,
                     whoItIsFor: "Businesses requiring specialized delivery.",
                     included: ["Service scoping", "Direct execution", "Quality review"],
                   };
-                  const isActive = activeServiceSlug === service.slug;
-                  const isHighlighted = highlightedServiceSlug === service.slug;
+                  const divCopy = divisionCopies[service.slug];
+                  const details = divCopy
+                    ? {
+                        summary: divCopy.intro || fallbackDetails.summary,
+                        whatItIs: divCopy.whatItIs || fallbackDetails.whatItIs,
+                        whoItIsFor: divCopy.whoItIsFor || fallbackDetails.whoItIsFor,
+                        included: divCopy.included || fallbackDetails.included,
+                      }
+                    : fallbackDetails;
                   const num = String(index + 1).padStart(2, "0");
+                  const serviceUrl = `/services/${category.slug}/${service.slug}`;
+                  const ctaLabel = divCopy?.ctaLabel || `Explore ${service.name}`;
 
                   return (
                     <motion.section
                       key={service.slug}
                       id={service.slug}
-                      className={`siara-cat-detail-card ${isActive ? "is-active" : ""} ${isHighlighted ? "is-just-selected" : ""
-                        }`}
+                      className="siara-cat-detail-card"
                       initial={prefersReducedMotion ? {} : { opacity: 0, y: 18 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.1 }}
@@ -293,7 +196,7 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                           <span className="siara-cat-detail-num">{num}</span>
                           <div>
                             <span className="siara-cat-detail-kicker">
-                              Offering #{num} · {category.title}
+                              {divCopy?.eyebrow || `Offering #${num} · ${category.title}`}
                             </span>
                             <h3 className="siara-cat-detail-title mb-0">
                               {service.name}
@@ -301,7 +204,10 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                           </div>
                         </div>
 
-                        <Link to="/contact" className="siara-cat-detail-inquire">
+                        <Link
+                          to={`/contact?division=${category.slug}&service=${service.slug}`}
+                          className="siara-cat-detail-inquire"
+                        >
                           <span>Inquire</span>
                           <Icon name="arrow-up-right" />
                         </Link>
@@ -339,6 +245,13 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                           ))}
                         </ul>
                       </div>
+
+                      <div className="mt-20">
+                        <Link to={serviceUrl} className="siara-cat-detail-explore-btn">
+                          <span>{ctaLabel}</span>
+                          <Icon name="arrow-right" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </motion.section>
                   );
                 })}
@@ -352,10 +265,10 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                       DIVISION INQUIRIES
                     </span>
                   </div>
-                  <h3 className="siara-about-headline mb-0" style={{ fontSize: "clamp(26px, 2.6vw, 34px)" }}>
+                  <h2 className="siara-about-headline mb-0" style={{ fontSize: "clamp(26px, 2.6vw, 34px)" }}>
                     Frequently Asked{" "}
                     <span className="siara-about-headline-accent">Questions</span>.
-                  </h3>
+                  </h2>
                 </div>
 
                 <div className="siara-faq-list">
@@ -368,7 +281,7 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                         key={faq.id}
                         className={`siara-faq-item ${isOpen ? "is-open" : ""}`}
                       >
-                        <h4 className="siara-faq-item-heading">
+                        <h3 className="siara-faq-item-heading">
                           <button
                             type="button"
                             className="siara-faq-trigger"
@@ -384,7 +297,7 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                               <Icon name={isOpen ? "minus" : "plus"} />
                             </span>
                           </button>
-                        </h4>
+                        </h3>
 
                         <AnimatePresence initial={false}>
                           {isOpen && (
@@ -481,26 +394,22 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
                   </div>
 
                   <ul className="siara-cat-nav-list">
-                    {category.services.map((s, idx) => {
-                      const isActive = activeServiceSlug === s.slug;
-                      return (
-                        <li key={s.slug}>
-                          <a
-                            href={`#${s.slug}`}
-                            onClick={(e) => handleSidebarClick(e, s.slug)}
-                            className={`siara-cat-nav-link ${isActive ? "is-active" : ""}`}
-                          >
-                            <span className="siara-cat-nav-left">
-                              <span className="siara-cat-nav-num">
-                                {String(idx + 1).padStart(2, "0")}
-                              </span>
-                              <span>{s.menuLabel || s.name}</span>
+                    {category.services.map((s, idx) => (
+                      <li key={s.slug}>
+                        <Link
+                          to={`/services/${category.slug}/${s.slug}`}
+                          className="siara-cat-nav-link"
+                        >
+                          <span className="siara-cat-nav-left">
+                            <span className="siara-cat-nav-num">
+                              {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <Icon name="angle-right" aria-hidden="true" />
-                          </a>
-                        </li>
-                      );
-                    })}
+                            <span>{s.menuLabel || s.name}</span>
+                          </span>
+                          <Icon name="angle-right" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
 
                   <div className="siara-cat-widget-footer">

@@ -8495,3 +8495,165 @@ body {
     width: auto;
   }
 }
+
+/* Dedicated Service Detail Pages & Division Explore CTA */
+.siara-cat-detail-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--td-theme-primary);
+  color: var(--td-common-white);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.siara-cat-detail-explore-btn:hover,
+.siara-cat-detail-explore-btn:focus-visible {
+  color: var(--td-common-white);
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.siara-svc-hero {
+  padding-top: 135px;
+  padding-bottom: 80px;
+}
+
+.siara-svc-hero-inner {
+  max-width: 820px;
+}
+
+.siara-svc-hero-title {
+  font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.15;
+}
+
+.siara-svc-trust-line {
+  font-size: 14px;
+  color: var(--td-common-white);
+  opacity: 0.86;
+}
+
+.siara-svc-section-alt {
+  background: var(--td-grey-1);
+}
+
+.siara-svc-narrow {
+  max-width: 860px;
+}
+
+.siara-svc-body-p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--td-text-body);
+  margin-bottom: 16px;
+}
+
+.siara-svc-card-h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--td-heading-primary);
+  margin-bottom: 12px;
+}
+
+.siara-svc-card-h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--td-heading-primary);
+  margin-bottom: 10px;
+}
+
+.siara-svc-section-h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 700;
+  color: var(--td-heading-primary);
+}
+
+.siara-svc-note {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--td-text-body);
+  padding-top: 12px;
+  border-top: 1px solid var(--td-border-1);
+}
+
+.siara-svc-area-line {
+  font-size: 14px;
+  color: var(--td-text-body);
+}
+
+@media (max-width: 575px) {
+  .siara-svc-hero {
+    padding-top: 115px;
+    padding-bottom: 56px;
+  }
+
+  .siara-breadcrumb-pill {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+.siara-svc-related-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--td-common-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  text-decoration: none;
+  color: var(--td-heading-primary);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.siara-svc-related-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--td-common-white);
+  background: var(--td-theme-primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.siara-svc-related-card:hover,
+.siara-svc-related-card:focus-visible {
+  border-color: var(--td-theme-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+  color: var(--td-heading-primary);
+}
+
+.siara-svc-related-arrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--td-theme-primary);
+  transition: transform 0.2s ease;
+}
+
+.siara-svc-related-card:hover .siara-svc-related-arrow {
+  transform: translate(2px, -2px);
+}
+
+.siara-svc-related-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--td-heading-primary);
+  margin-bottom: 8px;
+}
+
+.siara-svc-related-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--td-text-body);
+}
+
+.siara-svc-hero .siara-about-eyebrow-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--td-common-white);
+}

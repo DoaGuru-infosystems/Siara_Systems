@@ -1,24 +1,13 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Layout } from "../../layouts/Layout";
 import { serviceCategories } from "../../data/services";
 import { Icon } from "../../components/common/Icon";
+import { Seo } from "../../components/common/Seo";
 
 export const ErrorPage = () => {
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    document.title = "404 Not Found — Siarasystems";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.name = "description";
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content =
-      "The page you are looking for could not be found. Return to the Siarasystems homepage or explore our four service divisions.";
-  }, []);
 
   return (
     <Layout
@@ -28,6 +17,11 @@ export const ErrorPage = () => {
         "The requested route could not be found. Return home or jump directly to one of our service divisions."
       }
     >
+      <Seo
+        title="404 Not Found — Siarasystems"
+        description="The page you are looking for could not be found. Return to the Siarasystems homepage or explore our four service divisions."
+        robots="noindex,follow"
+      />
       <section className="siara-error-section pt-90 pb-100">
         <div className="container">
           <motion.div

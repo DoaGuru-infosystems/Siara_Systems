@@ -100,7 +100,7 @@ const chooseEnrichments = [
     group: "engineering",
     tag: "Practical AI",
     ctaLabel: "Explore AI Solutions",
-    ctaTo: "/services/technology-ai#artificial-intelligence-solutions",
+    ctaTo: "/services/technology-ai/artificial-intelligence-solutions",
     highlights: [
       "Focused on real workflow bottlenecks, not hype",
       "Custom RAG, voice/chat agents, and CRM automation",
@@ -122,7 +122,7 @@ const chooseEnrichments = [
     group: "engineering",
     tag: "Iterative Sprints",
     ctaLabel: "Explore Software Engineering",
-    ctaTo: "/services/technology-ai#custom-software-development",
+    ctaTo: "/services/technology-ai/custom-software-development",
     highlights: [
       "Structured sprint cycles with visible progress",
       "Automated build checks and quality reviews",
@@ -144,7 +144,7 @@ const chooseEnrichments = [
     group: "engineering",
     tag: "Cloud & DevOps",
     ctaLabel: "Explore Cloud & DevOps",
-    ctaTo: "/services/technology-ai#cloud-devops-solutions",
+    ctaTo: "/services/technology-ai/cloud-devops-solutions",
     highlights: [
       "Automated CI/CD deployment pipelines",
       "Proactive monitoring and structured error logging",

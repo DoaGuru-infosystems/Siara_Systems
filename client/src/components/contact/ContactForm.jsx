@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   serviceCatalog,
   divisionNames,
   CUSTOM_SERVICE,
 } from "../../../../shared/serviceCatalog";
+import { serviceCategories } from "../../data/services";
 import { Icon } from "../common/Icon";
 import { submitContact } from "../../api/contactService";
 
@@ -27,11 +29,31 @@ export const ContactForm = ({ variant = "home", source }) => {
   const isHome = variant === "home";
   const resolvedSource = source || (isHome ? "home_page" : "contact_page");
   const idPrefix = isHome ? "home-contact" : "contact";
+  const [searchParams] = useSearchParams();
 
   const [formData, setFormData] = useState(createInitialFormData);
   const [formStatus, setFormStatus] = useState("idle"); // idle | submitting | success | error
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+
+  useEffect(() => {
+    const divSlug = searchParams.get("division");
+    if (!divSlug) return;
+    const matchedCat = serviceCategories.find((c) => c.slug === divSlug);
+    if (!matchedCat) return;
+
+    const svcSlug = searchParams.get("service");
+    const matchedSvc = svcSlug
+      ? matchedCat.services.find((s) => s.slug === svcSlug)
+      : null;
+
+    setFormData((prev) => ({
+      ...prev,
+      division: matchedCat.title,
+      service: matchedSvc ? matchedSvc.name : "",
+      customService: "",
+    }));
+  }, [searchParams]);
 
   const activeServices = serviceCatalog[formData.division] || [];
 

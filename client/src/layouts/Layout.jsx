@@ -14,6 +14,7 @@ export const Layout = ({
   breadcrumbSubtitle,
   breadcrumbDescription,
   breadcrumbBottomText,
+  breadcrumbItems,
 }) => {
   return (
     <>
@@ -41,6 +42,7 @@ export const Layout = ({
           subtitle={breadcrumbSubtitle || breadcrumbTitle}
           description={breadcrumbDescription}
           bottomText={breadcrumbBottomText || "Siarasystems"}
+          breadcrumbItems={breadcrumbItems}
         />
       )}
 

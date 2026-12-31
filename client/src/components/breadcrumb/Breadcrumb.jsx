@@ -37,7 +37,7 @@ const divisionDeckIcons = {
  * - Right: 3D Diagonal Stacked Card Deck for the 4 service divisions
  *   with smooth auto-shuffle & hover/click interaction
  */
-export const Breadcrumb = ({ title, subtitle, description }) => {
+export const Breadcrumb = ({ title, subtitle, description, breadcrumbItems }) => {
   const [frontIndex, setFrontIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -75,12 +75,39 @@ export const Breadcrumb = ({ title, subtitle, description }) => {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
               <nav className="siara-breadcrumb-pill mb-25" aria-label="Breadcrumb">
-                <Link to="/" className="siara-breadcrumb-home">
-                  <Icon name="house" className="me-1" aria-hidden="true" />
-                  Home
-                </Link>
-                <span className="siara-breadcrumb-sep" aria-hidden="true">/</span>
-                <span className="siara-breadcrumb-current">{subtitle || title}</span>
+                {Array.isArray(breadcrumbItems) && breadcrumbItems.length > 0 ? (
+                  breadcrumbItems.map((item, idx) => {
+                    const isLast = idx === breadcrumbItems.length - 1;
+                    return (
+                      <React.Fragment key={`${item.label}-${idx}`}>
+                        {idx > 0 && (
+                          <span className="siara-breadcrumb-sep" aria-hidden="true">/</span>
+                        )}
+                        {item.to && !isLast ? (
+                          <Link to={item.to} className="siara-breadcrumb-home">
+                            {idx === 0 && (
+                              <Icon name="house" className="me-1" aria-hidden="true" />
+                            )}
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <span className="siara-breadcrumb-current" aria-current="page">
+                            {item.label}
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })
+                ) : (
+                  <>
+                    <Link to="/" className="siara-breadcrumb-home">
+                      <Icon name="house" className="me-1" aria-hidden="true" />
+                      Home
+                    </Link>
+                    <span className="siara-breadcrumb-sep" aria-hidden="true">/</span>
+                    <span className="siara-breadcrumb-current">{subtitle || title}</span>
+                  </>
+                )}
               </nav>
 
               <h1 className="siara-inner-hero-title">
