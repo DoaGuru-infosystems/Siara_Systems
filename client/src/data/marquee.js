@@ -15,7 +15,7 @@ export const marqueeItems = [
 export const marqueePills = [
   { id: "p1", label: "Custom Software", to: "/services/technology-ai/custom-software-development" },
   { id: "p2", label: "AI Search & GEO", to: "/services/digital-marketing-growth/ai-search-geo" },
-  { id: "p3", label: "UI/UX & Product Design", to: "/services/technology-ai/ui-ux-digital-product-design" },
+  { id: "p3", label: "UI/UX & Product Design", to: "/services/technology-ai/ui-ux-product-design" },
   { id: "p4", label: "Performance Marketing", to: "/services/digital-marketing-growth/performance-marketing" },
   { id: "p5", label: "Branding & Visual Identity", to: "/services/creative-media/branding-visual-identity" },
   { id: "p6", label: "Motion & Video Production", to: "/services/creative-media/motion-graphics-animation" },

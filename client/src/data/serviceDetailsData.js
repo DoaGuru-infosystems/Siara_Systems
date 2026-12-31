@@ -114,7 +114,7 @@ export const servicesDetailsData = {
       'Environment security configuration and backup policies',
     ],
   },
-  'ui-ux-digital-product-design': {
+  'ui-ux-product-design': {
     summary:
       'User interface design, digital wireframing, interactive prototyping, and design system creation.',
     whatItIs:

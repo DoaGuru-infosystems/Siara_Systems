@@ -10,9 +10,10 @@ const clientRoot = path.resolve(__dirname, "..");
 
 const serviceContentDir = path.join(clientRoot, "src", "data", "serviceContent");
 const readySlugs = fs
-  .readdirSync(serviceContentDir)
-  .filter((file) => file.endsWith(".js") && file !== "index.js")
-  .map((file) => file.replace(/\.js$/, ""))
+  .readdirSync(serviceContentDir, { recursive: true })
+  .map((entry) => String(entry).replace(/\\/g, "/"))
+  .filter((entry) => entry.endsWith(".js") && path.basename(entry) !== "index.js")
+  .map((entry) => path.basename(entry, ".js"))
   .sort();
 
 const staticRoutes = [

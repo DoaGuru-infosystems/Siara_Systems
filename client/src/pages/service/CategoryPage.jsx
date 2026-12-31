@@ -88,7 +88,11 @@ export const CategoryPage = ({ categorySlug: propSlug }) => {
     if (!category) return;
     const rawHash = location.hash ? location.hash.replace(/^#/, "") : "";
     if (!rawHash) return;
-    const matchedService = category.services.find((s) => s.slug === rawHash);
+    const legacySlugAliases = {
+      "ui-ux-digital-product-design": "ui-ux-product-design",
+    };
+    const resolvedHash = legacySlugAliases[rawHash] || rawHash;
+    const matchedService = category.services.find((s) => s.slug === resolvedHash);
     if (matchedService) {
       navigate(`/services/${category.slug}/${matchedService.slug}`, {
         replace: true,
